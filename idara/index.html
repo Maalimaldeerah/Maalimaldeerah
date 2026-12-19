@@ -356,7 +356,7 @@ const sbB=(p,fl,d=1)=>{try{const o=SBD[p]??={pid:p,views:0,likes:0};o[fl]=Math.m
 let LK=[];try{LK=JSON.parse(localStorage.getItem('maalim-lk')||'[]')}catch{}
 const lkS=()=>{try{localStorage.setItem('maalim-lk',JSON.stringify(LK))}catch{}};
 const dbSet=l=>{if(!Array.isArray(l))return;S.props=[...l.map(p=>({views:0,likes:0,...p,real:1,pub:1})),...S.props.filter(p=>!l.some(x=>x.id===p.id)&&(p.st==='pending'||(p.st==='live'&&!p.pub)))];S.db=1;sbAp();save();draw();sbLoad()};
-const dbLoad=async()=>{S.sbDb=0;try{const r=await fetch(SBU+'/rest/v1/props?select=data&order=id',{headers:sbH,cache:'no-store'});if(r.ok){const j=await r.json();if(j.length){S.sbDb=1;return dbSet(j.map(x=>x.data))}}}catch{}try{const r=await fetch(DBB+'data/props.json?t='+Date.now(),{cache:'no-store'});if(r.ok)dbSet(await r.json())}catch{}};
+const dbLoad=async()=>{S.sbDb=0;try{const r=await fetch(SBU+'/rest/v1/props?select=data&order=id',{headers:sbH,cache:'no-store'});if(r.ok){const j=await r.json();if(j.length){S.sbDb=1;const a=j.map(x=>x.data),mx=Math.max(...a.map(x=>x.id));try{const q=await fetch(DBB+'data/props.json?t='+Date.now(),{cache:'no-store'});if(q.ok)(await q.json()).forEach(x=>{if(x.pend&&x.id>mx)a.push(x)})}catch{}return dbSet(a)}}}catch{}try{const r=await fetch(DBB+'data/props.json?t='+Date.now(),{cache:'no-store'});if(r.ok)dbSet(await r.json())}catch{}};
 
 let ghBusy=0;
 const sbTok=async()=>{let x=sbS();if(!x)return'';if(Date.now()/1000>x.expires_at-60){const r=await fetch(SBU+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:sbH,body:JSON.stringify({refresh_token:x.refresh_token})});if(!r.ok){try{localStorage.removeItem(SBS)}catch{}return''}x=await r.json();localStorage.setItem(SBS,JSON.stringify(x))}return x.access_token};
