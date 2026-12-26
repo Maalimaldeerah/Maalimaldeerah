@@ -163,7 +163,7 @@ body.st #app .hero{display:none}
 .z-ih{text-align:center;padding:0 24px}
 .z-ih h1{font-family:Alexandria,"IBM Plex Sans Arabic",sans-serif;font-weight:800;font-size:clamp(2rem,9vw,4rem);line-height:1.15;margin:10px 0 0;color:#fff}
 .z-ih h1 em{font-style:normal;color:#ddba8d}
-.z-intro{background:none}
+.z-intro{background:radial-gradient(80% 60% at 50% 50%,rgba(12,24,36,.88),rgba(12,24,36,.6))}
 .z-intro .z-scr{opacity:1;animation:none}
 #zfin{justify-content:flex-end;padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 #zfin h2{font-size:clamp(1.7rem,7vw,3.2rem)}
@@ -812,7 +812,7 @@ const WD={plot:{x:0,y:0,w:1000,ar:1400/1050},house:{x:1180,y:760,w:1000,ar:1400/
 const win={u:.6,v:.43};// the window the line climbs into
 WD.apt={w:60,ar:1.5};WD.apt.x=WD.bldg.x+win.u*WD.bldg.w-30;WD.apt.y=WD.bldg.y+win.v*WD.bldg.w/WD.bldg.ar-20;
 WD.fam={w:60,ar:1400/933,x:WD.apt.x+74,y:WD.apt.y};
-const tv={u:.58,v:.36,w:.45,h:.385};WD.tv={x:WD.fam.x+(tv.u-tv.w/2)*60,y:WD.fam.y+(tv.v-tv.h/2)*40,w:tv.w*60,ar:(tv.w*60)/(tv.h*40)};
+const tv={u:.579,v:.358,w:.468,h:.387};WD.tv={x:WD.fam.x+(tv.u-tv.w/2)*60,y:WD.fam.y+(tv.v-tv.h/2)*40,w:tv.w*60,ar:(tv.w*60)/(tv.h*40)};
 Object.values(WD).forEach(o=>o.h=o.w/o.ar);
 const K=['plot','house','bldg','apt','fam','tv'],FE={};K.forEach(k=>FE[k]=$('zf-'+k));
 const ctr=o=>[o.x+o.w/2,o.y+o.h/2],at=(o,u,v)=>[o.x+u*o.w,o.y+v*o.h];
@@ -844,7 +844,7 @@ const camAt=p=>{const u=cl((p-I0)/SL,0,6),k=Math.min(5,Math.floor(u)),t=E(R(u-k,
  else{vw=lp(a.vw,b.vw,t)*(1+.45*Math.sin(Math.PI*t));c=[lp(a.c[0],b.c[0],t),lp(a.c[1],b.c[1],t)]}
  return{c,vw,k,t,u}};
 const lineAt=p=>{const u=cl((p-I0)/SL,0,6),k=Math.floor(u);if(k>=5)return TOT;const t=R(u-k,HOLD*.4,1);return lp(MK[k],MK[k+1],k===0?E(R(u,.0,1)):t)};
-const CHP=[[I0,I0+SL],[I0+SL,I0+SL*2],[I0+SL*2,I0+SL*3],[I0+SL*3,I0+SL*4],[I0+SL*4,I0+SL*5],[I0+SL*5,1]],CN=['الأرض','البيت','العمارة','الشقة','العائلة','معالم الديرة'];let lastC=-1;
+const BD=[0,1,2,3,4,5].map(k=>I0+(k+1)*SL+SL*HOLD),CHP=BD.map((b,k)=>[k?BD[k-1]:0,k===5?1:b]),CN=['الأرض','البيت','العمارة','الشقة','العائلة','معالم الديرة'];let lastC=-1;
 const caps=[0,1,2,3,4].map(i=>$('zc'+i));
 const el={intro:$('zintro'),vig:$('zvig'),fin:$('zfin'),prg:$('zprg'),chb:q('#zchap b')};
 let N2={};const ar=n=>Math.round(n).toLocaleString('ar-EG');
@@ -859,7 +859,7 @@ const render=p=>{if(!V.length)return;
  const len=lineAt(p);pl.style.strokeDashoffset=pg.style.strokeDashoffset=TOT-len;const pt=pl.getPointAtLength(Math.max(.01,len));dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);dot.setAttribute('r',5/z);dot.style.opacity=len>=TOT-.01?0:1;
  K.forEach(k=>{const o=WD[k],fe=FE[k],sx=(o.x-vx)*z,sy=(o.y-vy)*z,sw=o.w*z;
   const vis=sx<W&&sy<H&&sx+sw>0&&sy+o.h*z>0&&sw>2&&sw<W*40;if(!vis){if(fe.style.visibility!=='hidden')fe.style.visibility='hidden';return}
-  if(k==='tv'){Op(fe,R(len,TOT*.985,TOT))}else if(k==='apt'||k==='fam'){Op(fe,R(sw,W*.04,W*.12))}else Op(fe,1);
+  if(k==='tv'){Op(fe,R(len,TOT*.985,TOT))}else if(k==='apt'||k==='fam'){Op(fe,R(sw,W*.04,W*.12))}else if(k==='bldg'){Op(fe,1-R(sw,W*4,W*10))}else Op(fe,1);
   T(fe,`translate3d(${sx.toFixed(2)}px,${sy.toFixed(2)}px,0) scale(${(z/fe._z).toFixed(5)})`)});
  caps.forEach((c,k)=>{const a=I0+(k+1)*SL;capA(c,p,a-.014,a+.004,a+SL*HOLD*.75,a+SL*HOLD+.01)});
  const ff=R(p,I0+SL*6-.01+(-.0),1);const f2=R(p,.955,.985);Op(el.fin,f2);el.fin.style.background=`linear-gradient(to top,rgba(11,21,32,${.9*f2}) 0%,rgba(11,21,32,${.55*f2}) 45%,rgba(11,21,32,0) 75%)`;T(el.fin,`translate3d(0,${(1-O(f2))*30}px,0)`);el.fin.classList.toggle('on',f2>.8);
