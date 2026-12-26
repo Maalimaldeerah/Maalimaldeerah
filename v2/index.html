@@ -119,6 +119,34 @@ body.st #app .hero{display:none}
 .z-fl .z-logo{width:min(54vw,250px)}
 .z-fl{clip-path:inset(0 0 0 100%)}
 @media (prefers-reduced-motion:reduce){.z-shine{animation:none;clip-path:none}.z-shine:after{display:none}}
+#zring{position:relative;direction:rtl;background:radial-gradient(120% 70% at 50% 55%,#1b3043 0%,#0f1d2a 60%,#0b1520 100%);color:#fff}
+#zring[hidden]{display:none}
+.z-rs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;padding:calc(var(--hh,0px) + 18px) 0 calc(88px + env(safe-area-inset-bottom))}
+.z-rh{padding:0 22px;text-align:right}
+.z-rh h2{font-family:Alexandria,"IBM Plex Sans Arabic",sans-serif;font-weight:700;font-size:clamp(1.6rem,6.4vw,3rem);margin:4px 0 6px;color:#fff;line-height:1.2}
+.z-rh h2 em{font-style:normal;color:var(--gd,#ddba8d)}
+.z-rh p{margin:0;color:rgba(255,255,255,.7);font-size:.9rem}
+.z-rh .z-eb{color:#ddba8d}
+.z-sc3{flex:1;position:relative;perspective:1500px;perspective-origin:50% 35%;touch-action:pan-y;cursor:grab;user-select:none}
+.z-ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.z-rc2{position:absolute;left:0;top:0;width:var(--cw);height:calc(var(--cw)*1.3);margin:calc(var(--cw)*-.65) 0 0 calc(var(--cw)*-.5);border:0;padding:0;border-radius:18px;overflow:hidden;background:#1a2a38;color:#fff;font:inherit;text-align:right;cursor:pointer;backface-visibility:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45);transition:filter .3s}
+.z-rc2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.z-rc2:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(9,17,25,.92) 0%,rgba(9,17,25,.2) 55%,rgba(9,17,25,0) 75%)}
+.z-rc2 .z-rd{position:absolute;z-index:1;right:14px;left:14px;bottom:14px;display:flex;flex-direction:column;gap:4px}
+.z-rc2 .z-rd i{font-style:normal;align-self:flex-start;background:#ddba8d;color:#13263a;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px}
+.z-rc2 .z-rd b{font-size:1.05rem;color:#ddba8d}
+.z-rc2 .z-rd span{font-size:.92rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.z-rc2 .z-rd small{color:rgba(255,255,255,.7);font-size:.78rem}
+.z-rc2.on{box-shadow:0 0 0 2px #ddba8d,0 40px 80px rgba(0,0,0,.55)}
+.z-rinfo{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:0 22px;min-height:3.6em}
+.z-rinfo small{color:#ddba8d;letter-spacing:.15em;font-size:.8rem}
+.z-rinfo b{font-size:1rem;font-weight:600;max-width:34em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+.z-rinfo span{color:rgba(255,255,255,.75);font-size:.88rem}
+.z-rnav{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.z-rnav button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid rgba(221,186,141,.55);background:rgba(255,255,255,.06);color:#fff;padding:9px 18px;font-size:.92rem}
+.z-rnav #zrb,.z-rnav #zrn{width:44px;padding:9px 0;font-size:1.2rem}
+.z-rnav #zrall{background:linear-gradient(135deg,#b8894f,#8f6336);border-color:transparent;font-weight:700}
+@media (min-width:900px){.z-rh{padding:0 8vw}.z-rs{padding-bottom:40px}}
 </style>
 <link rel="icon" href="logo.png"><meta name="description" content="معالم الديرة للعقارات: عقارات للبيع والإيجار في مملكة البحرين، مع حجز موعد معاينة وخريطة للمواقع.">
 
@@ -285,7 +313,7 @@ table{width:100%;border-collapse:collapse;margin-top:8px}th,td{text-align:start;
 <div class="z-prg"><b id="zprg"></b></div>
 <div class="z-chap" id="zchap"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="z-cl" id="zcl"><small id="zcn">01</small><span id="zct">الهوية</span></div>
 <button type="button" class="z-skp" id="zskip">تخطَّ المقدمة ↓</button>
-</div></section><main id="app"></main><footer id="ft"></footer><nav id="bot" class="bot" aria-label="التنقل"></nav>
+</div></section><section id="zring" aria-label="عقارات مختارة" hidden><div class="z-rs"><div class="z-rh"><span class="z-eb">عقارات مختارة</span><h2>لُفّ <em>واختر عقارك</em></h2><p>اسحب يميناً أو يساراً، أو واصل التمرير</p></div><div class="z-sc3" id="zrsc"><div class="z-ring" id="zrg"></div></div><div class="z-rinfo"><small id="zri" dir="ltr"></small><b id="zrt"></b><span id="zrp"></span></div><div class="z-rnav"><button type="button" id="zrb" aria-label="العقار السابق">›</button><button type="button" id="zrall">كل العقارات</button><button type="button" id="zrn" aria-label="العقار التالي">‹</button></div></div></section><main id="app"></main><footer id="ft"></footer><nav id="bot" class="bot" aria-label="التنقل"></nav>
 <dialog id="dlg"></dialog><div id="toast" popover="manual" role="status"></div>
 <script>
 {
@@ -466,7 +494,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));warned=0}catch{i
 const me=()=>S.users.find(u=>u.id===S.me),U=i=>S.users.find(u=>u.id===i)||{name:'مستخدم'},P=i=>S.props.find(p=>p.id===+i),BK=i=>S.bk.find(b=>b.id===i);
 const base=p=>p.deal==='rent'?p.price*12:p.price,lim=p=>{const h=Math.min(S.set.dmax,p.deal==='rent'?p.price*3:p.price);return[Math.min(S.set.dmin,h),h]},heldP=p=>S.bk.find(b=>b.pid===p.id&&(b.st==='active'||b.st==='cancelReq')),held=p=>heldP(p)||S.bk.find(b=>b.pid===p.id&&b.st==='await'),pdB=b=>b.st!=='await'&&b.st!=='void';
 const liked=p=>LK.includes(p.id);
-window.__mz={tab:()=>S.tab,role:()=>role(),props:()=>S.props.filter(p=>p.st==='live'),go:t=>go(t)};
+window.__mz={tab:()=>S.tab,role:()=>role(),props:()=>S.props.filter(p=>p.st==='live'),go:t=>go(t),cards:()=>S.props.filter(p=>p.st==='live').map(p=>({id:p.id,t:p.title,a:p.area,ty:TY[p.type],d:p.deal,star:!!p.star,pr:price(p),im:pic((p.pics||[])[0]||'')}))};
 setTimeout(()=>{try{mvSync()}catch(x){console.warn(x)}},2500);
 let MV=[];try{MV=JSON.parse(localStorage.getItem('maalim-mv')||'[]')}catch{}
 const mvS=()=>{try{localStorage.setItem('maalim-mv',JSON.stringify(MV))}catch{}};
@@ -824,6 +852,35 @@ if(RM||!('IntersectionObserver' in window))return;
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('mzv');io.unobserve(x.target)}}),{rootMargin:'0px 0px -6% 0px',threshold:.06});
 const tag=()=>{let i=0;document.querySelectorAll('#app .pc:not(.mzr),#app h2:not(.mzr),#app .card:not(.mzr):not(.pc)').forEach(e=>{e.classList.add('mzr');if(e.classList.contains('pc')){e.style.setProperty('--rd',(i%2)*.1+'s');i++}io.observe(e)})};
 new MutationObserver(tag).observe(document.getElementById('app'),{childList:true,subtree:true});tag();
+})();
+// the camera carries on into the listings: properties stand on a ring seen from an angle, and you spin it to move between them
+(()=>{const rs=document.getElementById('zring'),st=document.getElementById('story');if(!rs)return;const $=i=>document.getElementById(i);
+const rg=$('zrg'),sc=$('zrsc'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let C=[],n=0,th=0,r=0,cw=0,cur=-1,tgt=0,raf=0,front=-1;
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),E=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const txt=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.trim()};
+const size=()=>{const hd=document.querySelector('.top');rs.style.setProperty('--hh',(hd?hd.offsetHeight:0)+'px');cw=Math.round(Math.min(innerWidth*.6,300,(rs.querySelector('.z-sc3').clientHeight||500)*.62));rg.style.setProperty('--cw',cw+'px');r=n>2?Math.round(cw*1.08/2/Math.tan(Math.PI/n)):cw;C.forEach((c,i)=>c.style.transform=`rotateY(${i*th}deg) translateZ(${r}px)`);rs.style.height=`calc(100svh + ${Math.max(1,n-1)*42}vh)`};
+const build=()=>{let l=[];try{l=window.__mz.cards()}catch{}if(!l.length)return false;
+ l=[...l.filter(p=>p.star),...l.filter(p=>!p.star)].slice(0,12);n=l.length;th=360/n;
+ rg.innerHTML=l.map(p=>`<button type="button" class="z-rc2" data-a="view" data-v="${p.id}" aria-label="${p.t.replace(/"/g,'&quot;')}">${p.im}<span class="z-rd"><i>${p.d==='rent'?'للإيجار':'للبيع'}</i><b>${txt(p.pr)}</b><span>${p.t.replace(/</g,'&lt;')}</span><small>${p.ty||''}، ${p.a||''}</small></span></button>`).join('');
+ C=[...rg.children];C.forEach(c=>{const im=c.querySelector('img');if(im){im.loading='eager';im.decoding='async'}});rs._l=l;size();return true};
+const span=()=>Math.max(1,rs.offsetHeight-innerHeight);
+const prog=()=>cl(-rs.getBoundingClientRect().top/span());
+const render=a=>{const e=cl((innerHeight-rs.getBoundingClientRect().top)/innerHeight);// arriving from the story
+ const intro=1-E(e);rg.style.transform=`translate3d(0,0,${-r-intro*r*1.2}px) rotateX(${-9-intro*14}deg) rotateY(${a+intro*-50}deg)`;
+ const fi=((Math.round(-a/th)%n)+n)%n;C.forEach((c,i)=>{let rel=((i*th+a)%360+540)%360-180;const ab=Math.abs(rel);c.style.filter=ab<th*.5?'none':`brightness(${Math.max(.35,1-ab/160)})`;c.style.opacity=ab>120?Math.max(0,1-(ab-120)/40):1});
+ if(fi!==front){front=fi;C.forEach((c,i)=>c.classList.toggle('on',i===fi));const p=rs._l[fi];$('zri').textContent=String(fi+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');$('zrt').textContent=p.t;$('zrp').textContent=txt(p.pr)+' · '+(p.a||'')}};
+const loop=()=>{raf=0;if(rs.hidden||!n)return;{const u=prog()*(n-1),k=Math.min(n-1,Math.floor(u)),fr=u-k;tgt=-(k+E(cl((fr-.25)/.5)))*th}cur=cur===-1||RM?tgt:cur+(tgt-cur)*.12;if(Math.abs(tgt-cur)<.01)cur=tgt;render(cur);if(cur!==tgt)raf=requestAnimationFrame(loop)};
+const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+const goI=i=>{i=cl(i,0,n-1);scrollTo({top:rs.offsetTop+i/(n-1)*span()+1,behavior:RM?'auto':'smooth'})};
+const step=d=>goI(front+d);
+$('zrn').onclick=()=>step(1);$('zrb').onclick=()=>step(-1);$('zrall').onclick=()=>{const a=document.getElementById('app');a&&a.scrollIntoView({behavior:RM?'auto':'smooth'})};
+let px=null,moved=false;sc.addEventListener('pointerdown',e=>{px=e.clientX;moved=false});
+sc.addEventListener('pointerup',e=>{if(px===null)return;const dx=e.clientX-px;px=null;if(Math.abs(dx)>35){moved=true;step(dx<0?1:-1)}});
+// a tap on a side card spins it to the front; a tap on the front card opens it
+rg.addEventListener('click',e=>{const b=e.target.closest('.z-rc2');if(!b)return;if(moved){e.preventDefault();e.stopPropagation();moved=false;return}const i=C.indexOf(b);if(i!==front){e.preventDefault();e.stopPropagation();goI(i)}},true);
+addEventListener('scroll',kick,{passive:true});addEventListener('resize',()=>{size();cur=-1;kick()});
+const sync=()=>{const v=st&&!st.hidden;let m=0;try{m=Math.min(12,window.__mz.cards().length)}catch{}if(v&&m&&m!==n){build();size();cur=-1;kick()}if(rs.hidden===!v&&(n||!v))return;rs.hidden=!v;if(v&&!n&&!build()){rs.hidden=true;return}size();cur=-1;kick()};
+setInterval(sync,700);sync();
 })();
 
 </script></body></html>
