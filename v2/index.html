@@ -367,7 +367,7 @@ table{width:100%;border-collapse:collapse;margin-top:8px}th,td{text-align:start;
 <div class="z-prg"><b id="zprg"></b></div>
 <div class="z-chap" id="zchap"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="z-cl" id="zcl"><small id="zcn">01</small><span id="zct">الأرض</span><em id="zcs">رحلة تبدأ من الأرض</em></div>
 <button type="button" class="z-skp" id="zskip">تخطَّ المقدمة ↓</button>
-</div></section><section id="zring" aria-label="عقارات مختارة" hidden><div class="z-rs"><div class="z-rh"><span class="z-eb">عقارات مختارة</span><h2>لُفّ <em>واختر عقارك</em></h2><p>اسحب يميناً أو يساراً، أو واصل التمرير</p></div><div class="z-sc3" id="zrsc"><div class="z-ring" id="zrg"></div></div><div class="z-rinfo"><small id="zri" dir="ltr"></small><b id="zrt"></b><span id="zrp"></span></div><div class="z-rnav"><button type="button" id="zrb" aria-label="العقار السابق">›</button><button type="button" id="zrall">كل العقارات</button><button type="button" id="zrn" aria-label="العقار التالي">‹</button></div></div></section><main id="app"></main><footer id="ft"></footer><nav id="bot" class="bot" aria-label="التنقل"></nav>
+</div></section><section id="zring" aria-label="عقارات مختارة" hidden><div class="z-rs"><div class="z-rh"><span class="z-eb">عقارات مختارة</span><h2>لُفّ <em>واختر عقارك</em></h2><p>اسحب بإصبعك يميناً أو يساراً</p></div><div class="z-sc3" id="zrsc"><div class="z-ring" id="zrg"></div></div><div class="z-rinfo"><small id="zri" dir="ltr"></small><b id="zrt"></b><span id="zrp"></span></div><div class="z-rnav"><button type="button" id="zrb" aria-label="العقار السابق">›</button><button type="button" id="zrall">كل العقارات</button><button type="button" id="zrn" aria-label="العقار التالي">‹</button></div></div></section><main id="app"></main><footer id="ft"></footer><nav id="bot" class="bot" aria-label="التنقل"></nav>
 <dialog id="dlg"></dialog><div id="toast" popover="manual" role="status"></div>
 <script>
 {
@@ -837,26 +837,34 @@ const qs=location.search,L=!/full/.test(qs)&&(/lite/.test(qs)||RM||cn.saveData||
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),R=(p,a,b)=>cl((p-a)/(b-a)),E=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,O=t=>1-Math.pow(1-t,3),lp=(a,b,t)=>a+(b-a)*t;
 const q=(s,r=st)=>[...r.querySelectorAll(s)];
 const Op=(e,v)=>{e.style.opacity=v;e.style.visibility=v<=0?'hidden':'visible'},T=(e,v)=>{e.style.transform=v};
-// One continuous camera move through the six frames: the overview flies down to the plot, the camera slides
-// on to the house and the building, flies into the lit window, then into the television.
-// u,v: where the next frame opens inside this one; w: its size; t:'z' fly in, 'p' slide sideways, 'e' the end.
-// The six frames are treated as one place. In each frame the light line enters at (eu,ev) and leaves at (u,v);
-// the next frame is laid so that its entry sits exactly on this frame's exit, and the camera travels along
-// the line from one to the other, so the glowing point never jumps.
-const CH=[{ar:756/634,eu:.31,ev:.9,u:.31,v:.9,w:.26},{ar:756/560,eu:.86,ev:.98,u:.78,v:.42,w:.5},{ar:756/537,eu:.1,ev:.92,u:.5,v:.6,w:.5},{ar:756/642,eu:.5,ev:.97,u:.516,v:.325,w:.26},{ar:636/416,eu:.8,ev:.32,u:.264,v:.51,w:.38},{ar:756/810,eu:.73,ev:.77,u:.5,v:.5,w:1}];
+// The six frames are laid out as one place: in each frame the light line is traced by a few points, and the
+// next frame is placed so that its line starts exactly where this one ends. A ball of light travels the whole
+// line at an even speed as you scroll, and the camera glides with it in one straight, unbroken move.
+const CH=[{ar:756/634,p:[[.32,.9]]},
+ {ar:756/560,p:[[.95,.97],[.8,.78],[.66,.64],[.56,.56],[.54,.47]]},
+ {ar:756/537,p:[[.08,.94],[.22,.9],[.4,.86],[.48,.78],[.5,.67]]},
+ {ar:756/642,p:[[.49,.99],[.47,.84],[.5,.6],[.52,.34]]},
+ {ar:636/416,p:[[.27,.45],[.24,.65],[.35,.85],[.55,.88],[.75,.78],[.82,.55]]},
+ {ar:756/810,p:[[.6,.99],[.75,.9],[.73,.81]]}];
 const N=CH.length,F=q('.z-f'),IM=F.map(f=>f.querySelector('img')),dotE=$('zlight');
-let G=[];
-const layout=()=>{const W=innerWidth,H=st.querySelector('.z-stg').clientHeight,mob=W<760;
- const RC=CH.map((c,i)=>{let dw=mob?W:Math.min(W*.86,H*.7*c.ar),dh=dw/c.ar;const mh=mob?H*.56:H*.72;if(dh>mh){dh=mh;dw=dh*c.ar}
+const I0=.04,I1=.93;
+let G=[],PT=[],LC=[],LT=1,FA=[],FB=[],PA=[],PB=[],CHP=[[0,1],[0,1],[0,1],[0,1],[0,1]],MOB=false,lastC=-1;
+const layout=()=>{const W=innerWidth,H=st.querySelector('.z-stg').clientHeight,mob=W<760;MOB=mob;
+ let X=0,Y=0;G=[];PT=[];LC=[];FA=[];FB=[];
+ CH.forEach((c,i)=>{let dw=mob?W:Math.min(W*.86,H*.7*c.ar),dh=dw/c.ar;const mh=mob?H*.56:H*.72;if(dh>mh){dh=mh;dw=dh*c.ar}
   const left=(W-dw)/2,top=Math.max(H*.1,H*(mob?.4:.44)-dh/2),im=IM[i];im.style.width=dw+'px';im.style.height=dh+'px';im.style.left=left+'px';im.style.top=top+'px';F[i].style.width=W+'px';F[i].style.height=H+'px';
-  return{ex:left+c.eu*dw,ey:top+c.ev*dh,tx:left+c.u*dw,ty:top+c.v*dh}});
- let X=0,Y=0,S=1;G=[];
- CH.forEach((c,i)=>{const r=RC[i];if(i===N-1){G.push({X,Y,S,t:'e',ex:r.ex,ey:r.ey});return}
-  const n=RC[i+1],ox=r.tx-n.ex,oy=r.ty-n.ey;G.push({X,Y,S,t:'z',ox,oy,jx:r.tx,jy:r.ty,ex:r.ex,ey:r.ey});X+=ox;Y+=oy})};
-// timeline
-const I0=.04,I1=.93,SL=(I1-I0)/(N-1),HOLD=.34;
-const zOf=p=>{if(p<=I0)return 0;if(p>=I1)return N-1;const u=(p-I0)/SL,k=Math.floor(u),t=u-k;return k+E(R(t,HOLD,1))};
-const BD=[1,2,3,4,5].map(k=>I0+k*SL+SL*HOLD),CHP=BD.map((b,k)=>[k?BD[k-1]:0,k===4?1:b]),CN=['الأرض','البيت','العمارة','الشقة','معالم الديرة'],CS=['رحلة تبدأ من الأرض','إلى بيت العائلة','ومن البيت إلى العمارة','شقة على مقاسك','جولتك على الشاشة'];let lastC=-1;
+  const loc=c.p.map(([u,v])=>[left+u*dw,top+v*dh]);
+  if(i){const l=PT[PT.length-1];X=l[0]-loc[0][0];Y=l[1]-loc[0][1]}
+  G.push({X,Y,cx:X+W/2,cy:Y+H/2});
+  loc.forEach(([x,y],k)=>{const w=[X+x,Y+y];
+   if(i&&k===0){FA.push(LC[LC.length-1]);return}
+   if(PT.length){const l=PT[PT.length-1];LC.push(LC[LC.length-1]+Math.hypot(w[0]-l[0],w[1]-l[1]))}else LC.push(0);
+   PT.push(w);if(k===0)FA.push(LC[LC.length-1])});
+  FB.push(LC[LC.length-1])});
+ LT=LC[LC.length-1]||1;const tp=l=>I0+(I1-I0)*l/LT;PA=FA.map(tp);PB=FB.map(tp);
+ CHP=[0,1,2,3,4].map(k=>[k?PB[k]:0,k===4?1:PB[k+1]])};
+const at=l=>{let k=1;while(k<LC.length-1&&LC[k]<l)k++;const a=LC[k-1],b=LC[k],t=b>a?cl((l-a)/(b-a)):0,P=PT[k-1],Q=PT[k]||P;return[lp(P[0],Q[0],t),lp(P[1],Q[1],t)]};
+const CN=['الأرض','البيت','العمارة','الشقة','معالم الديرة'],CS=['رحلة تبدأ من الأرض','إلى بيت العائلة','ومن البيت إلى العمارة','شقة على مقاسك','جولتك على الشاشة'];
 const caps=[0,1,2,3,4].map(i=>$('zc'+i));
 const el={vig:$('zvig'),fin:$('zfin'),prg:$('zprg'),chb:q('#zchap b')};
 let N2={};const ar=n=>Math.round(n).toLocaleString('ar-EG');
@@ -867,25 +875,20 @@ const render=p=>{const W=innerWidth,H=st.querySelector('.z-stg').clientHeight;
  const ci=CHP.findIndex(c=>p<c[1]+.0001);if(ci!==lastC&&ci>=0){lastC=ci;$('zcn').textContent='0'+(ci+1);$('zct').textContent=CN[ci];$('zcs').textContent=CS[ci];if(!L)$('zcl').animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'})}
  // intro: the drawn mark opens like a lens onto the first frame
  Op(el.vig,1);
- // camera
- const z=zOf(p),i=Math.min(N-1,Math.floor(z)),f=z-i,g=G[i];
- let VX,VY,VS;
- if(g.t==='z'){const H2=st.querySelector('.z-stg').clientHeight,c0x=g.X+W/2,c0y=g.Y+H2/2,c1x=c0x+g.ox,c1y=c0y+g.oy,Jx=g.X+g.jx,Jy=g.Y+g.jy,qx=2*Jx-(c0x+c1x)/2,qy=2*Jy-(c0y+c1y)/2,m=1-f,cx=m*m*c0x+2*m*f*qx+f*f*c1x,cy=m*m*c0y+2*m*f*qy+f*f*c1y,d=Math.sin(Math.PI*f)*.18;VS=1+d;VX=cx-VS*W/2;VY=cy-VS*H2/2}
- else if(g.t==='p'){const d=Math.sin(Math.PI*f)*.1;VS=g.S*(1-d);VX=g.X+g.S*g.dx*f+g.S*W*d/2;VY=g.Y+g.S*H*d/2}
- else{const e=R(p,I1,1),d=.07*e;VS=g.S*(1-d);VX=g.X+g.S*W*d*.6;VY=g.Y+g.S*H*d*.5}
- F.forEach((fe,j)=>{const show=j===i||(j===i+1&&f>0.001);if(!show){if(fe.style.visibility!=='hidden')fe.style.visibility='hidden';return}
-  const gj=G[j],s=gj.S/VS,x=(gj.X-VX)/VS,y=(gj.Y-VY)/VS;
-  if(L){T(fe,'none');fe.style.maskImage=fe.style.webkitMaskImage='';Op(fe,j===i?1:R(f,.35,.75));return}
-  T(fe,`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(5)})`);
-  if(j===i+1){let mk='',a;
-   if(g.t==='z'){const gn=G[j],dg=Math.hypot(W,H);a=R(f,.15,.6);const m=lp(0,dg*1.1,E(R(f,.15,.95)));if(f<.985)mk=`radial-gradient(circle at ${gn.ex.toFixed(1)}px ${gn.ey.toFixed(1)}px,#000 ${m.toFixed(1)}px,transparent ${(m+dg*.35).toFixed(1)}px)`}
-   else{a=R(f,.12,.62);const m=lp(0,100,E(R(f,.1,.95)));if(f<.985)mk=`linear-gradient(to left,transparent ${(40-m*.4).toFixed(1)}%,#000 ${(78-m*.78).toFixed(1)}%)`}
-   fe.style.maskImage=fe.style.webkitMaskImage=mk;Op(fe,a)}
-  else{fe.style.maskImage=fe.style.webkitMaskImage='';Op(fe,j===i&&g.t==='z'?1-R(f,.45,.9):1)}});
- // a glowing point rides the line from one frame into the next
- if(g.t==='z'&&!L){const sx=(g.X+g.jx-VX)/VS,sy=(g.Y+g.jy-VY)/VS,a=Math.sin(Math.PI*Math.min(1,f*1.15));dotE.style.opacity=a;T(dotE,`translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0)`)}else dotE.style.opacity=0;
+ // camera: the ball moves at an even pace along the line; the camera keeps the scene in view and leans toward the ball
+ const l=R(p,I0,I1)*LT,B=at(l),J=Math.min(W,H)*.45,dg=Math.hypot(W,H);
+ const vis=G.map((g,k)=>{const d=l<FA[k]?FA[k]-l:l>FB[k]?l-FB[k]:0;return 1-R(d,0,J)});
+ let sw=0,fx=0,fy=0;vis.forEach((v,k)=>{sw+=v;fx+=v*G[k].cx;fy+=v*G[k].cy});fx/=sw||1;fy/=sw||1;
+ const k0=R(p,I0-.005,I0+.035)*(1-R(p,I1-.035,I1)),cx=lp(fx,B[0],k0*(MOB?.4:.55)),cy=lp(fy,B[1],k0*.55);
+ const VX=cx-W/2,VY=cy-H/2;
+ F.forEach((fe,j)=>{const v=vis[j];if(v<=0){if(fe.style.visibility!=='hidden')fe.style.visibility='hidden';return}
+  const x=G[j].X-VX,y=G[j].Y-VY;T(fe,L?'none':`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`);
+  let mk='';if(v<.999&&!L){const jw=l<FA[j]?at(FA[j]):at(FB[j]),m=lp(0,dg*1.15,E(v));mk=`radial-gradient(circle at ${(jw[0]-G[j].X).toFixed(1)}px ${(jw[1]-G[j].Y).toFixed(1)}px,#000 ${m.toFixed(1)}px,transparent ${(m+dg*.3).toFixed(1)}px)`}
+  fe.style.maskImage=fe.style.webkitMaskImage=mk;Op(fe,cl(v*1.25))});
+ // the ball of light
+ if(!L){const a=R(p,I0-.02,I0+.01)*(1-R(p,I1,I1+.02));dotE.style.opacity=a;T(dotE,`translate3d(${(B[0]-VX).toFixed(1)}px,${(B[1]-VY).toFixed(1)}px,0)`)}else dotE.style.opacity=0;
  // captions rest with the camera on each frame
- caps.forEach((c,k)=>{const a=I0+k*SL;k===0?capA(c,p,-1,0,a+SL*HOLD*.6,a+SL*HOLD):capA(c,p,a-.012,a+.004,a+SL*HOLD*.8,a+SL*HOLD+.012)});
+ caps.forEach((c,k)=>{k===0?capA(c,p,-1,0,I0+.005,I0+.035):capA(c,p,Math.max(PA[k],I0+.045)-.012,Math.max(PA[k],I0+.045)+.006,PB[k]-.025,PB[k]-.005)});
  // finale over the sea
  const ff=R(p,.945,.975);Op(el.fin,ff);el.fin.style.background=`linear-gradient(to top,rgba(11,21,32,${.92*ff}) 0%,rgba(11,21,32,${.5*ff}) 30%,rgba(11,21,32,0) 55%)`;
  T(el.fin,`translate3d(0,${(1-O(ff))*30}px,0)`);el.fin.classList.toggle('on',ff>.8);
@@ -911,9 +914,9 @@ new MutationObserver(tag).observe(document.getElementById('app'),{childList:true
 // the camera carries on into the listings: properties stand on a ring seen from an angle, and you spin it to move between them
 (()=>{const rs=document.getElementById('zring'),st=document.getElementById('story');if(!rs)return;const $=i=>document.getElementById(i);
 const rg=$('zrg'),sc=$('zrsc'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let C=[],n=0,th=0,r=0,cw=0,cur=-1,tgt=0,raf=0,front=-1;
-const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),E=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lp=(a,b,t)=>a+(b-a)*t,E=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const txt=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.trim()};
-const size=()=>{const hd=document.querySelector('.top');rs.style.setProperty('--hh',(hd?hd.offsetHeight:0)+'px');cw=Math.round(Math.min(innerWidth*.6,300,(rs.querySelector('.z-sc3').clientHeight||500)*.52));rg.style.setProperty('--cw',cw+'px');r=n>2?Math.round(cw*1.08/2/Math.tan(Math.PI/n)):cw;C.forEach((c,i)=>c.style.transform=`rotateY(${i*th}deg) translateZ(${r}px)`);rs.style.height=`calc(100svh + ${Math.max(1,n-1)*42}vh)`};
+const size=()=>{const hd=document.querySelector('.top');rs.style.setProperty('--hh',(hd?hd.offsetHeight:0)+'px');cw=Math.round(Math.min(innerWidth*.6,300,(rs.querySelector('.z-sc3').clientHeight||500)*.52));rg.style.setProperty('--cw',cw+'px');r=n>2?Math.round(cw*1.08/2/Math.tan(Math.PI/n)):cw;C.forEach((c,i)=>c.style.transform=`rotateY(${i*th}deg) translateZ(${r}px)`);rs.style.height='100svh'};
 const build=()=>{let l=[];try{l=window.__mz.cards()}catch{}if(!l.length)return false;
  l=[...l.filter(p=>p.star),...l.filter(p=>!p.star)].slice(0,12);n=l.length;th=360/n;
  rg.innerHTML=l.map(p=>`<button type="button" class="z-rc2" data-a="view" data-v="${p.id}" aria-label="${p.t.replace(/"/g,'&quot;')}">${p.im}<span class="z-rd"><i>${p.d==='rent'?'للإيجار':'للبيع'}</i><b>${txt(p.pr)}</b><span>${p.t.replace(/</g,'&lt;')}</span><small>${p.ty||''}، ${p.a||''}</small></span></button>`).join('');
@@ -924,13 +927,22 @@ const render=a=>{const e=cl((innerHeight-rs.getBoundingClientRect().top)/innerHe
  const intro=1-E(e);rg.style.transform=`translate3d(0,0,${-r-intro*r*1.2}px) rotateX(${-9-intro*14}deg) rotateY(${a+intro*-50}deg)`;
  const fi=((Math.round(-a/th)%n)+n)%n;C.forEach((c,i)=>{let rel=((i*th+a)%360+540)%360-180;const ab=Math.abs(rel);c.style.filter=ab<th*.5?'none':`brightness(${Math.max(.35,1-ab/160)})`;c.style.opacity=ab>120?Math.max(0,1-(ab-120)/40):1});
  if(fi!==front){front=fi;C.forEach((c,i)=>c.classList.toggle('on',i===fi));const p=rs._l[fi];$('zri').textContent=String(fi+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');$('zrt').textContent=p.t;$('zrp').textContent=txt(p.pr)+' · '+(p.a||'')}};
-const loop=()=>{raf=0;if(rs.hidden||!n)return;{const u=prog()*(n-1),k=Math.min(n-1,Math.floor(u)),fr=u-k;tgt=-(k+E(cl((fr-.25)/.5)))*th}cur=cur===-1||RM?tgt:cur+(tgt-cur)*.12;if(Math.abs(tgt-cur)<.01)cur=tgt;render(cur);if(cur!==tgt)raf=requestAnimationFrame(loop)};
+// the ring turns under your finger, carries on a little after you let go, and settles on the nearest property
+let drag=null;
+const loop=()=>{raf=0;if(rs.hidden||!n)return;if(cur===-1)cur=tgt;if(!drag){cur=RM?tgt:cur+(tgt-cur)*.14;if(Math.abs(tgt-cur)<.01)cur=tgt}render(cur);if(cur!==tgt&&!drag)raf=requestAnimationFrame(loop)};
 const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
-const goI=i=>{i=cl(i,0,n-1);scrollTo({top:rs.offsetTop+i/(n-1)*span()+1,behavior:RM?'auto':'smooth'})};
-const step=d=>goI(front+d);
+const snap=a=>Math.round(a/th)*th;
+const goI=i=>{let d=((-i*th-cur)%360+540)%360-180;tgt=snap(cur+d);kick()};
+const step=d=>{tgt=snap(tgt)-d*th;kick()};
 $('zrn').onclick=()=>step(1);$('zrb').onclick=()=>step(-1);$('zrall').onclick=()=>{const a=document.getElementById('app');a&&a.scrollIntoView({behavior:RM?'auto':'smooth'})};
-let px=null,moved=false;sc.addEventListener('pointerdown',e=>{px=e.clientX;moved=false});
-sc.addEventListener('pointerup',e=>{if(px===null)return;const dx=e.clientX-px;px=null;if(Math.abs(dx)>35){moved=true;step(dx<0?1:-1)}});
+let moved=false;const pxd=()=>th/Math.max(120,cw*.85);
+sc.addEventListener('pointerdown',e=>{if(!n)return;drag={x:e.clientX,y:e.clientY,a:cur===-1?tgt:cur,on:false,id:e.pointerId,t:performance.now(),lx:e.clientX,v:0};moved=false});
+sc.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(!drag.on){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){drag.on=true;moved=true;try{sc.setPointerCapture(e.pointerId)}catch{}}else if(Math.abs(dy)>10){drag=null;return}else return}
+ const t=performance.now(),dt=Math.max(1,t-drag.t);drag.v=lp(drag.v,(e.clientX-drag.lx)/dt,.5);drag.t=t;drag.lx=e.clientX;
+ cur=tgt=drag.a+dx*pxd();render(cur);e.preventDefault()});
+const end=e=>{if(!drag)return;const d=drag;drag=null;if(!d.on)return;const fling=d.v*pxd()*260;tgt=snap(cur+cl(fling,-th*3,th*3));kick()};
+sc.addEventListener('pointerup',end);sc.addEventListener('pointercancel',end);
 // a tap on a side card spins it to the front; a tap on the front card opens it
 rg.addEventListener('click',e=>{const b=e.target.closest('.z-rc2');if(!b)return;if(moved){e.preventDefault();e.stopPropagation();moved=false;return}const i=C.indexOf(b);if(i!==front){e.preventDefault();e.stopPropagation();goI(i)}},true);
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',()=>{size();cur=-1;kick()});
