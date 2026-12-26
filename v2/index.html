@@ -852,7 +852,7 @@ const layout=()=>{const W=innerWidth,H=st.querySelector('.z-stg').clientHeight,m
   return{ex:left+c.eu*dw,ey:top+c.ev*dh,tx:left+c.u*dw,ty:top+c.v*dh}});
  let X=0,Y=0,S=1;G=[];
  CH.forEach((c,i)=>{const r=RC[i];if(i===N-1){G.push({X,Y,S,t:'e',ex:r.ex,ey:r.ey});return}
-  const n=RC[i+1],ox=r.tx-c.w*n.ex,oy=r.ty-c.w*n.ey;G.push({X,Y,S,w:c.w,P:[ox/(1-c.w),oy/(1-c.w)],t:'z',ex:r.ex,ey:r.ey,tx:r.tx,ty:r.ty});X+=S*ox;Y+=S*oy;S*=c.w})};
+  const n=RC[i+1],ox=r.tx-n.ex,oy=r.ty-n.ey;G.push({X,Y,S,t:'z',ox,oy,jx:r.tx,jy:r.ty,ex:r.ex,ey:r.ey});X+=ox;Y+=oy})};
 // timeline
 const I0=.04,I1=.93,SL=(I1-I0)/(N-1),HOLD=.34;
 const zOf=p=>{if(p<=I0)return 0;if(p>=I1)return N-1;const u=(p-I0)/SL,k=Math.floor(u),t=u-k;return k+E(R(t,HOLD,1))};
@@ -870,7 +870,7 @@ const render=p=>{const W=innerWidth,H=st.querySelector('.z-stg').clientHeight;
  // camera
  const z=zOf(p),i=Math.min(N-1,Math.floor(z)),f=z-i,g=G[i];
  let VX,VY,VS;
- if(g.t==='z'){const sz=Math.pow(g.w,f);VX=g.X+g.S*g.P[0]*(1-sz);VY=g.Y+g.S*g.P[1]*(1-sz);VS=g.S*sz}
+ if(g.t==='z'){const H2=st.querySelector('.z-stg').clientHeight,c0x=g.X+W/2,c0y=g.Y+H2/2,c1x=c0x+g.ox,c1y=c0y+g.oy,Jx=g.X+g.jx,Jy=g.Y+g.jy,qx=2*Jx-(c0x+c1x)/2,qy=2*Jy-(c0y+c1y)/2,m=1-f,cx=m*m*c0x+2*m*f*qx+f*f*c1x,cy=m*m*c0y+2*m*f*qy+f*f*c1y,d=Math.sin(Math.PI*f)*.18;VS=1+d;VX=cx-VS*W/2;VY=cy-VS*H2/2}
  else if(g.t==='p'){const d=Math.sin(Math.PI*f)*.1;VS=g.S*(1-d);VX=g.X+g.S*g.dx*f+g.S*W*d/2;VY=g.Y+g.S*H*d/2}
  else{const e=R(p,I1,1),d=.07*e;VS=g.S*(1-d);VX=g.X+g.S*W*d*.6;VY=g.Y+g.S*H*d*.5}
  F.forEach((fe,j)=>{const show=j===i||(j===i+1&&f>0.001);if(!show){if(fe.style.visibility!=='hidden')fe.style.visibility='hidden';return}
@@ -878,12 +878,12 @@ const render=p=>{const W=innerWidth,H=st.querySelector('.z-stg').clientHeight;
   if(L){T(fe,'none');fe.style.maskImage=fe.style.webkitMaskImage='';Op(fe,j===i?1:R(f,.35,.75));return}
   T(fe,`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(5)})`);
   if(j===i+1){let mk='',a;
-   if(g.t==='z'){const gn=G[j],dg=Math.hypot(W,H);a=R(f,.1,.5);const m=lp(0,dg*1.3,E(R(f,.08,.98)));if(f<.985)mk=`radial-gradient(circle at ${gn.ex.toFixed(1)}px ${gn.ey.toFixed(1)}px,#000 ${m.toFixed(1)}px,transparent ${(m+dg*.35).toFixed(1)}px)`}
+   if(g.t==='z'){const gn=G[j],dg=Math.hypot(W,H);a=R(f,.15,.6);const m=lp(0,dg*1.1,E(R(f,.15,.95)));if(f<.985)mk=`radial-gradient(circle at ${gn.ex.toFixed(1)}px ${gn.ey.toFixed(1)}px,#000 ${m.toFixed(1)}px,transparent ${(m+dg*.35).toFixed(1)}px)`}
    else{a=R(f,.12,.62);const m=lp(0,100,E(R(f,.1,.95)));if(f<.985)mk=`linear-gradient(to left,transparent ${(40-m*.4).toFixed(1)}%,#000 ${(78-m*.78).toFixed(1)}%)`}
    fe.style.maskImage=fe.style.webkitMaskImage=mk;Op(fe,a)}
-  else{fe.style.maskImage=fe.style.webkitMaskImage='';Op(fe,j===i&&g.t==='z'?1-R(f,.7,1):1)}});
+  else{fe.style.maskImage=fe.style.webkitMaskImage='';Op(fe,j===i&&g.t==='z'?1-R(f,.45,.9):1)}});
  // a glowing point rides the line from one frame into the next
- if(g.t==='z'&&!L){const sx=(g.X+g.S*g.tx-VX)/VS,sy=(g.Y+g.S*g.ty-VY)/VS,a=Math.sin(Math.PI*Math.min(1,f*1.15));dotE.style.opacity=a;T(dotE,`translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0)`)}else dotE.style.opacity=0;
+ if(g.t==='z'&&!L){const sx=(g.X+g.jx-VX)/VS,sy=(g.Y+g.jy-VY)/VS,a=Math.sin(Math.PI*Math.min(1,f*1.15));dotE.style.opacity=a;T(dotE,`translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0)`)}else dotE.style.opacity=0;
  // captions rest with the camera on each frame
  caps.forEach((c,k)=>{const a=I0+k*SL;k===0?capA(c,p,-1,0,a+SL*HOLD*.6,a+SL*HOLD):capA(c,p,a-.012,a+.004,a+SL*HOLD*.8,a+SL*HOLD+.012)});
  // finale over the sea
