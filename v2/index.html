@@ -742,6 +742,7 @@ let raf=0;const tick=()=>{raf=0;frame()};const req=()=>{if(!raf)raf=requestAnima
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
 const toApp=()=>{const a=document.getElementById('app');a&&a.scrollIntoView({behavior:RM?'auto':'smooth'})};
 $('skip').onclick=toApp;st.addEventListener('click',e=>{if(e.target.closest('[data-go]'))setTimeout(toApp,50)});
+try{if(window.__mz.role()==='guest'&&window.__mz.tab()!=='ex'){const b=document.querySelector('#bot button[data-v="ex"]');b&&b.click()}}catch{}
 setInterval(()=>{const w=st.hidden;show();data();if(w!==st.hidden)req()},500);show();data();req();
 // reveal the listings as they enter the screen
 if(RM||!('IntersectionObserver' in window))return;
