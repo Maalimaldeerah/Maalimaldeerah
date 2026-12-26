@@ -58,7 +58,7 @@ body.st #app .hero{display:none}
 .z-pans{opacity:1;inset:auto 0 calc(96px + env(safe-area-inset-bottom));top:calc(var(--hh) + 58px);display:grid;grid-template-rows:repeat(3,1fr);gap:3px;background:var(--nv);pointer-events:none}
 .z-pan{position:relative;overflow:hidden;transform:translateY(105%);will-change:transform}
 .z-pan .z-im{inset:-12% 0;height:124%}
-.z-pan:after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(9,17,25,.78),rgba(9,17,25,.15) 70%)}
+.z-pan:after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(9,17,25,.86),rgba(9,17,25,.3) 75%)}
 .z-pt{position:absolute;z-index:1;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .z-pt small{color:var(--gd);font-size:.78rem}
 .z-pt h3{margin:0;font-family:Alexandria,"IBM Plex Sans Arabic",sans-serif;font-weight:700;font-size:clamp(1.3rem,5.4vw,2.2rem);color:#fff}
@@ -774,7 +774,7 @@ const render=p=>{
  Op(el.vig,R(p,.06,.1)*(1-R(p,.955,.99)*.4));
  capA(el.caps[1],p,.085,.11,.145,.165);
  // 2 — aerial drift, a viewfinder locks on one home, then the frame opens onto it
- Op(air.e,R(p,.145,.185));const az=E(R(p,.15,.27));air.i.style.transformOrigin='56% 54%';cam(air,lp(1.05,1.9,az),0,0);
+ Op(air.e,R(p,.145,.185)*(p>.3?0:1));const az=E(R(p,.15,.27));air.i.style.transformOrigin='56% 54%';cam(air,lp(1.05,1.9,az),0,0);
  const vin=O(R(p,.18,.205)),vsh=E(R(p,.205,.235)),vout=R(p,.245,.265);
  const vw=lp(Math.min(W*.7,340),Math.min(W*.42,200),vsh),vh=vw*.72;el.vf.style.width=vw+'px';el.vf.style.height=vh+'px';
  T(el.vf,`translate(-50%,-50%) scale(${lp(1.25,1,vin)})`);Op(el.vf,vin*(1-vout));
@@ -788,7 +788,7 @@ const render=p=>{
   capA(el.rcs[i],p,a+.02,a+.04,i<2?RS[i+1]-.005:.49,i<2?RS[i+1]+.01:.505)});
  Op(el.rc,R(p,.31,.33)*(1-R(p,.49,.505)));
  const dim=R(p,.5,.54);if(p>.5){rooms[2].i.style.filter=L?'':`brightness(${1-dim*.45})`}else rooms[2].i.style.filter='';
- if(p>.62)Op(rooms[2].e,0);
+ if(p>.76)Op(rooms[2].e,0);
  capA(el.caps[4],p,.49,.515,.545,.56);
  // 4 — three kinds of property rise as panels, each with its own drifting photograph
  const pin=[0,1,2].map(i=>E(R(p,.545+i*.018,.59+i*.018)));const pout=E(R(p,.665,.7));
