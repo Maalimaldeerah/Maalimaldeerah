@@ -812,7 +812,7 @@ let tgt=0,cur=-1,raf=0;
 // slow the film down on its key frames so every scene can be read before the next begins
 const HOLD=[.125,.232,.3,.35,.42,.487,.53,.64,.775,.855,1],HW=.05,LT=1+HOLD.length*HW;
 const warp=s=>{let u=s*LT,acc=0;for(const k of HOLD){if(u<=k+acc)return u-acc;if(u<=k+acc+HW)return k;acc+=HW}return cl(u-acc)};
-let lh=-1;const hdr=()=>{const h=document.querySelector('.top');const v=h?Math.max(0,Math.round(h.getBoundingClientRect().bottom-st.getBoundingClientRect().top)):0;if(v!==lh){lh=v;st.style.setProperty('--hh',v+'px')}};
+let lh=-1;const stg=st.querySelector('.z-stg');const hdr=()=>{const h=document.querySelector('.top');const v=h?Math.max(0,Math.round(h.getBoundingClientRect().bottom-stg.getBoundingClientRect().top)):0;if(v!==lh){lh=v;st.style.setProperty('--hh',v+'px')}};
 const measure=()=>{hdr();const r=st.getBoundingClientRect(),H=st.offsetHeight-innerHeight;tgt=H>0?cl(-r.top/H):0;kick()};
 const loop=()=>{raf=0;if(st.hidden)return;cur=L||cur<0?tgt:cur+(tgt-cur)*.12;if(Math.abs(tgt-cur)<.00015)cur=tgt;const r=st.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)render(warp(cur));if(cur!==tgt)kick()};
 const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
