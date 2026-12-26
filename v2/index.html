@@ -743,7 +743,7 @@ const mk=()=>{D2=document.createElement('dialog');D2.id='lbd';D2.dir='ltr';D2.in
 document.addEventListener('click',e=>{const el=e.target.closest('[data-lb]');if(!el)return;e.preventDefault();e.stopPropagation();try{const g=el.closest('.gal'),sl=g?[...g.children]:[el],i=Math.max(0,sl.indexOf(el));if(!D2)mk();const it=sl.map(c=>c.dataset.vid?(/[\/.]/.test(c.dataset.vid)?`<div class="lbs"><video controls playsinline autoplay muted preload="metadata" src="${c.dataset.vid}"></video></div>`:`<div class="lbs"><iframe title="فيديو العقار" allowfullscreen scrolling="no" src="https://www.instagram.com/reel/${c.dataset.vid}/embed/"></iframe></div>`):`<div class="lbs">${c.innerHTML}</div>`);n=it.length;T.innerHTML=it.join('');for(const im of T.querySelectorAll('img'))im.removeAttribute('loading');D2.showModal();requestAnimationFrame(()=>{T.scrollLeft=i*T.clientWidth;upd()})}catch(err){console.error(err)}},true);})()</script><script>
 (()=>{const st=document.getElementById('story');if(!st)return;const $=i=>document.getElementById(i);
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,nav=navigator,cn=nav.connection||{};
-const L=RM||cn.saveData||(nav.deviceMemory&&nav.deviceMemory<=2)||(nav.hardwareConcurrency&&nav.hardwareConcurrency<=2);if(L)st.classList.add('z-lite');
+const qs=location.search,L=!/full/.test(qs)&&(/lite/.test(qs)||RM||cn.saveData||(nav.deviceMemory&&nav.deviceMemory<=1));if(L)st.classList.add('z-lite');
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),R=(p,a,b)=>cl((p-a)/(b-a)),E=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,O=t=>1-Math.pow(1-t,3),lp=(a,b,t)=>a+(b-a)*t;
 const q=(s,r=st)=>[...r.querySelectorAll(s)];
 const ly=id=>{const e=$('zl-'+id);return{e,i:e.querySelector('.z-im')}};
@@ -771,7 +771,7 @@ const render=p=>{
  const io=R(p,.035,.1);Op(el.intro,1-io);T(el.lg,`scale(${K(1-io*.18)}) translateY(${-io*30}px)`);
  const r=E(R(p,.03,.11));clip(sky,r,`circle(${(r*75).toFixed(2)}% at 50% 50%)`);
  cam(sky,lp(1.32,1.06,E(R(p,.03,.17))),0,0);if(p>.2)Op(sky.e,1-R(p,.2,.22));
- Op(el.vig,R(p,.06,.1)*(1-R(p,.955,.99)*.4));
+ Op(el.vig,R(p,.06,.1)*(1-R(p,.955,.99)*.4)*(1-R(p,.54,.58)*(1-R(p,.665,.7))));
  capA(el.caps[1],p,.085,.11,.145,.165);
  // 2 — aerial drift, a viewfinder locks on one home, then the frame opens onto it
  Op(air.e,R(p,.145,.185)*(p>.3?0:1));const az=E(R(p,.15,.27));air.i.style.transformOrigin='56% 54%';cam(air,lp(1.05,1.9,az),0,0);
