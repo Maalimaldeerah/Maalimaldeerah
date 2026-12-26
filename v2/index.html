@@ -858,7 +858,7 @@ new MutationObserver(tag).observe(document.getElementById('app'),{childList:true
 const rg=$('zrg'),sc=$('zrsc'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let C=[],n=0,th=0,r=0,cw=0,cur=-1,tgt=0,raf=0,front=-1;
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),E=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const txt=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.trim()};
-const size=()=>{const hd=document.querySelector('.top');rs.style.setProperty('--hh',(hd?hd.offsetHeight:0)+'px');cw=Math.round(Math.min(innerWidth*.6,300,(rs.querySelector('.z-sc3').clientHeight||500)*.62));rg.style.setProperty('--cw',cw+'px');r=n>2?Math.round(cw*1.08/2/Math.tan(Math.PI/n)):cw;C.forEach((c,i)=>c.style.transform=`rotateY(${i*th}deg) translateZ(${r}px)`);rs.style.height=`calc(100svh + ${Math.max(1,n-1)*42}vh)`};
+const size=()=>{const hd=document.querySelector('.top');rs.style.setProperty('--hh',(hd?hd.offsetHeight:0)+'px');cw=Math.round(Math.min(innerWidth*.6,300,(rs.querySelector('.z-sc3').clientHeight||500)*.52));rg.style.setProperty('--cw',cw+'px');r=n>2?Math.round(cw*1.08/2/Math.tan(Math.PI/n)):cw;C.forEach((c,i)=>c.style.transform=`rotateY(${i*th}deg) translateZ(${r}px)`);rs.style.height=`calc(100svh + ${Math.max(1,n-1)*42}vh)`};
 const build=()=>{let l=[];try{l=window.__mz.cards()}catch{}if(!l.length)return false;
  l=[...l.filter(p=>p.star),...l.filter(p=>!p.star)].slice(0,12);n=l.length;th=360/n;
  rg.innerHTML=l.map(p=>`<button type="button" class="z-rc2" data-a="view" data-v="${p.id}" aria-label="${p.t.replace(/"/g,'&quot;')}">${p.im}<span class="z-rd"><i>${p.d==='rent'?'للإيجار':'للبيع'}</i><b>${txt(p.pr)}</b><span>${p.t.replace(/</g,'&lt;')}</span><small>${p.ty||''}، ${p.a||''}</small></span></button>`).join('');
