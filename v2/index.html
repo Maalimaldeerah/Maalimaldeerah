@@ -49,13 +49,13 @@ body.st #app .hero{display:none}
 .z-cap h2 em,.z-fin h2 em{font-style:normal;color:var(--gd)}
 .z-cap p{margin:0;max-width:34em;font-size:clamp(.95rem,3.6vw,1.12rem);line-height:1.8;color:rgba(255,255,255,.86)}
 .z-cap b{color:var(--gd);font-weight:700}
-.z-room-c .z-eb{position:absolute;top:-34px;right:0}
+.z-room-c{height:10.5rem}.z-room-c .z-eb{position:absolute;top:0;right:0;margin:0}
 .z-rc{position:absolute;bottom:0;right:0;left:0;opacity:0;will-change:transform,opacity}
-.z-rc small{color:var(--gd);font-size:.8rem;letter-spacing:.12em}
+.z-rc small{display:inline-block;direction:ltr;unicode-bidi:isolate;color:var(--gd);font-size:.8rem;letter-spacing:.12em}
 .z-rc h3{font-family:Alexandria,"IBM Plex Sans Arabic",sans-serif;font-weight:700;font-size:clamp(1.6rem,6.6vw,3rem);margin:4px 0 8px;color:#fff}
 .z-rc p{margin:0;color:rgba(255,255,255,.85);font-size:clamp(.9rem,3.4vw,1.05rem)}
 /* property types */
-.z-pans{opacity:1;display:grid;grid-template-rows:repeat(3,1fr);gap:3px;background:var(--nv);pointer-events:none}
+.z-pans{opacity:1;inset:auto 0 calc(96px + env(safe-area-inset-bottom));top:calc(var(--hh) + 58px);display:grid;grid-template-rows:repeat(3,1fr);gap:3px;background:var(--nv);pointer-events:none}
 .z-pan{position:relative;overflow:hidden;transform:translateY(105%);will-change:transform}
 .z-pan .z-im{inset:-12% 0;height:124%}
 .z-pan:after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(9,17,25,.78),rgba(9,17,25,.15) 70%)}
@@ -90,7 +90,7 @@ body.st #app .hero{display:none}
  .z-cap,.z-room-c{right:8vw;left:auto;width:min(620px,46vw);bottom:110px}
  .z-chap{bottom:34px;right:8vw;left:8vw}
  .z-scr{bottom:90px}.z-cr{bottom:40px}.z-fin{padding-bottom:40px}
- .z-pans{grid-template-rows:none;grid-template-columns:repeat(3,1fr)}
+ .z-pans{top:var(--hh);bottom:0;grid-template-rows:none;grid-template-columns:repeat(3,1fr)}
  .z-pan .z-im{inset:0 -10%;width:120%;height:100%}
  .z-pan:after{background:linear-gradient(to top,rgba(9,17,25,.85),rgba(9,17,25,.1) 60%)}
  .z-pt{top:auto;transform:none;bottom:110px;right:2.4vw}
@@ -266,7 +266,7 @@ table{width:100%;border-collapse:collapse;margin-top:8px}th,td{text-align:start;
 <div class="z-l" id="zl-sea"><img class="z-im " src="https://images.unsplash.com/photo-1591412159481-dba4ed2b117f?auto=format&fit=crop&w=1400&q=70" srcset="https://images.unsplash.com/photo-1591412159481-dba4ed2b117f?auto=format&fit=crop&w=640&q=70 640w, https://images.unsplash.com/photo-1591412159481-dba4ed2b117f?auto=format&fit=crop&w=960&q=70 960w, https://images.unsplash.com/photo-1591412159481-dba4ed2b117f?auto=format&fit=crop&w=1400&q=70 1400w, https://images.unsplash.com/photo-1591412159481-dba4ed2b117f?auto=format&fit=crop&w=2000&q=70 2000w" sizes="100vw" alt="" decoding="async" fetchpriority="low" style="object-position:50% 50%"></div>
 <div class="z-vig" id="zvig"></div>
 <div class="z-intro" id="zintro"><div class="z-lg"><svg class="z-mk" viewBox="0 0 100 80" aria-hidden="true"><defs><linearGradient id="zg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8f6336"/><stop offset=".55" stop-color="#ddba8d"/><stop offset="1" stop-color="#b8894f"/></linearGradient></defs><g fill="none" stroke="url(#zg)" stroke-width="3.2" stroke-linejoin="miter" stroke-linecap="square"><path pathLength="1" d="M6 74 L37 45 L52 59"/><path pathLength="1" d="M50 74 V35 H62 V74"/><path pathLength="1" d="M62 41 V21 H76 V74"/><path pathLength="1" d="M76 31 V11 H93 V74"/><path pathLength="1" d="M69 74 V30"/><path pathLength="1" d="M85 74 V22"/></g><g fill="#ddba8d" class="z-win"><rect x="31.5" y="59" width="3.3" height="3.3"/><rect x="35.6" y="59" width="3.3" height="3.3"/><rect x="31.5" y="63.1" width="3.3" height="3.3"/><rect x="35.6" y="63.1" width="3.3" height="3.3"/></g></svg><div class="z-wm"><b>معالم الديرة للعقارات</b><span>وسيط عقاري معتمد</span></div></div><div class="z-scr" id="zscr"><i></i>مرّر لتبدأ الجولة</div></div>
-<div class="z-vf" id="zvf"><i></i><i></i><i></i><i></i><span id="zvft">فلل · الرفاع</span></div>
+<div class="z-vf" id="zvf"><i></i><i></i><i></i><i></i><span id="zvft">الموقع أولاً</span></div>
 <div class="z-cap" id="zc1"><span class="z-eb">البحرين</span><h2>حيث يبدأ <em>عنوانك القادم</em></h2><p>من أفق المنامة إلى أهدأ الأحياء، نعرض لك عقارات البحرين بصورة واضحة وصادقة</p></div>
 <div class="z-cap" id="zc2"><span class="z-eb">من الأعلى</span><h2>من نظرة شاملة <em>إلى أدق التفاصيل</em></h2><p>نختار الموقع أولاً، ثم نقترب من العقار حتى ترى كل ما يهمك قبل المعاينة</p></div>
 <div class="z-room-c" id="zrc"><div class="z-rc"><small>01 / 03</small><h3>الصالة</h3><p>إضاءة طبيعية · أسقف عالية · تشطيب فاخر</p></div><div class="z-rc"><small>02 / 03</small><h3>المطبخ</h3><p>جزيرة وسطية · خزائن مدمجة · مساحة للعائلة</p></div><div class="z-rc"><small>03 / 03</small><h3>غرفة النوم الرئيسية</h3><p>خزانة ملابس · إطلالة · هدوء وخصوصية</p></div><span class="z-eb">جولة داخل العقار</span></div>
@@ -797,14 +797,14 @@ const render=p=>{
  el.pans.classList.toggle('on',p>.6&&p<.665);
  // 5 — a Bahraini arch opens onto the wind tower and the World Trade Center
  const as=R(p,.665,.75);if(L)clip(wt,as,'');else{Op(wt.e,p>.66?1:0);wt.e.style.clipPath=as>=1?'none':arch(E(as))}
- cam(wt,lp(1.28,1.0,E(R(p,.665,.82))),lp(-2,1.5,R(p,.68,.82)),0);
+ cam(wt,lp(1.28,1.0,E(R(p,.665,.82))),0,0);wt.i.style.objectPosition=lp(12,88,E(R(p,.7,.85))).toFixed(1)+'% 50%';
  capA(el.caps[5],p,.735,.76,.79,.81);
  Op(fort.e,R(p,.795,.83));cam(fort,lp(1.14,1.02,E(R(p,.795,.88))),lp(2,-2,R(p,.795,.88)),0);if(p>.75&&p<.79)Op(fort.e,0);
  capA(el.caps[6],p,.825,.845,.865,.88);
  if(p>.82)Op(wt.e,1-R(p,.83,.84));
  // 6 — the day ends over the sea; the mark draws itself again with the invitation
  Op(sea.e,R(p,.875,.91));cam(sea,lp(1.12,1.0,E(R(p,.875,1))),0,lp(0,-2,R(p,.875,1)));
- const f=R(p,.905,.945);Op(el.fin,f);el.fin.style.background=`linear-gradient(to top,rgba(11,21,32,${.92*f}),rgba(11,21,32,${.62*f}))`;
+ const f=R(p,.905,.945);Op(el.fin,f);el.fin.style.background=`linear-gradient(to top,rgba(11,21,32,${.9*f}),rgba(11,21,32,${.4*f}))`;
  el.fmk.forEach((x,i)=>x.style.strokeDashoffset=1-R(p,.91+i*.006,.95+i*.006));el.fwin.forEach((x,i)=>x.style.opacity=R(p,.955+i*.004,.965+i*.004));
  T(el.fin,`translate3d(0,${(1-O(f))*30}px,0)`);el.fin.classList.toggle('on',f>.8);
 };
@@ -812,8 +812,8 @@ let tgt=0,cur=-1,raf=0;
 // slow the film down on its key frames so every scene can be read before the next begins
 const HOLD=[.125,.232,.3,.35,.42,.487,.53,.64,.775,.855,1],HW=.05,LT=1+HOLD.length*HW;
 const warp=s=>{let u=s*LT,acc=0;for(const k of HOLD){if(u<=k+acc)return u-acc;if(u<=k+acc+HW)return k;acc+=HW}return cl(u-acc)};
-const hdr=()=>{const h=document.querySelector('.top');st.style.setProperty('--hh',(h?h.offsetHeight:0)+'px')};
-const measure=()=>{const r=st.getBoundingClientRect(),H=st.offsetHeight-innerHeight;tgt=H>0?cl(-r.top/H):0;kick()};
+let lh=-1;const hdr=()=>{const h=document.querySelector('.top');const v=h?Math.max(0,Math.round(h.getBoundingClientRect().bottom-st.getBoundingClientRect().top)):0;if(v!==lh){lh=v;st.style.setProperty('--hh',v+'px')}};
+const measure=()=>{hdr();const r=st.getBoundingClientRect(),H=st.offsetHeight-innerHeight;tgt=H>0?cl(-r.top/H):0;kick()};
 const loop=()=>{raf=0;if(st.hidden)return;cur=L||cur<0?tgt:cur+(tgt-cur)*.12;if(Math.abs(tgt-cur)<.00015)cur=tgt;const r=st.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)render(warp(cur));if(cur!==tgt)kick()};
 const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
 addEventListener('scroll',measure,{passive:true});addEventListener('resize',()=>{cur=-1;hdr();measure()});hdr();
