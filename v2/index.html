@@ -26,16 +26,16 @@ body.st #app .hero{display:none}
 .z-eyb{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gd);background:#fff;border:1px solid rgba(176,125,46,.3);padding:6px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(19,38,58,.06)}
 .z-ln{display:block;overflow:hidden;padding-bottom:.08em}
 .z-ln>span{display:block;will-change:transform}
-.z-hero{width:min(66vw,400px)}
+.z-hero{width:min(60vw,40vh,400px)}
 .z-orb{width:min(17vw,96px)}
 .z-shd{position:absolute;left:50%;top:50%;width:min(60vw,360px);height:34px;margin-left:min(-30vw,-180px);border-radius:50%;background:radial-gradient(closest-side,rgba(19,38,58,.22),transparent);will-change:transform,opacity}
 .z-scr{position:absolute;bottom:calc(92px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:.78rem;color:var(--ink);opacity:.6;display:flex;flex-direction:column;align-items:center;gap:8px}
 .z-scr i{width:22px;height:36px;border:2px solid var(--ink);border-radius:14px;position:relative}
 .z-scr i::after{content:"";position:absolute;top:6px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gd);animation:zsd 1.6s infinite}
 @keyframes zsd{to{transform:translateY(14px);opacity:0}}
-.z-crane{width:min(60vw,360px)}
+.z-crane{width:min(60vw,38vh,360px)}
 .z-brick{width:min(15vw,84px)}
-.z-tower{width:min(50vw,300px)}
+.z-tower{width:min(50vw,30vh,300px)}
 .z-belt{position:absolute;top:52%;right:0;display:flex;gap:16px;padding:0 24px;will-change:transform;width:max-content}
 .z-cat{flex:none;width:min(42vw,200px);aspect-ratio:3/4;background:#fff;border-radius:26px;box-shadow:0 24px 50px -18px rgba(19,38,58,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid rgba(19,38,58,.06)}
 .z-cat img{width:68%;height:auto;filter:drop-shadow(0 14px 16px rgba(19,38,58,.2));will-change:transform}
@@ -750,7 +750,7 @@ const data=()=>{try{const l=window.__mz.props();if(!l.length)return;N.all=l.leng
  q('[data-c]').forEach(e=>{const n=N.c[e.dataset.c]||0;e.textContent=n+(n>10||n===0?' عقاراً':n>2?' عقارات':' عقار')})}catch{}};
 const fmt=n=>Math.round(n).toLocaleString('ar-EG');
 // orbit positions around the house (vw, vh)
-const ORB=[[-30,-2,-18],[31,4,8],[-26,22,-6],[27,-12,12],[0,-20,0]];
+const ORB=[[-30,-2,-18],[31,4,8],[-26,22,-6],[27,-12,12],[0,-15,0]];
 let t0=performance.now();
 const CH=[[0,.13],[.13,.33],[.33,.5],[.5,.69],[.69,.87],[.87,1]],CN=['البداية','البناء','الأنواع','بيع وإيجار','الخطوات','الدخول'],chb=q('#zchap b');let lastC=-1;
 const render=(p,now)=>{chb.forEach((b,i)=>T(b,`scaleX(${R(p,CH[i][0],CH[i][1])})`));const ci=CH.findIndex(c=>p<c[1]+.0001);if(ci!==lastC&&ci>=0){lastC=ci;$('zcn').textContent='0'+(ci+1);$('zct').textContent=CN[ci];const cl=$('zcl');cl.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.2,.7,.2,1)'})}Op($('zchap'),1-R(p,.95,.98));Op($('zcl'),1-R(p,.95,.98));const tt=(now-t0)/1000;el.prg.style.transform=`scaleX(${p})`;
