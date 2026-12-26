@@ -37,7 +37,7 @@ body.st #app .hero{display:none}
 .cnt span{font-size:.9rem;opacity:.85;margin-top:4px}
 .fph{position:absolute;width:min(34vw,200px);aspect-ratio:4/5;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);opacity:0;will-change:transform,opacity;border:3px solid rgba(255,255,255,.9)}
 .fph img{width:100%;height:100%;object-fit:cover;display:block}
-.pnl{position:absolute;top:0;bottom:0;width:44%;background:#f6efe2;color:#12263a;display:flex;flex-direction:column;justify-content:center;padding:0 5vw;will-change:transform;box-shadow:0 0 60px rgba(0,0,0,.35)}
+.pnl{position:absolute;top:0;bottom:0;width:38%;background:#f6efe2;color:#12263a;display:flex;flex-direction:column;justify-content:center;padding:0 5vw;will-change:transform;box-shadow:0 0 60px rgba(0,0,0,.35)}
 .pnl.r{right:0;transform:translateX(105%);text-align:right}
 .pnl.l{left:0;transform:translateX(-105%);text-align:left;align-items:flex-end}
 .pnl small{font-size:.9rem;opacity:.7;letter-spacing:.04em}
@@ -52,15 +52,14 @@ body.st #app .hero{display:none}
 .s-bar{position:absolute;top:0;right:0;height:4px;width:100%;background:#e9c98f;transform-origin:right;transform:scaleX(0);z-index:3}
 @media (min-width:900px){.villa{bottom:6vh}.s-down,.s-skip{bottom:40px}}
 /* reveal on scroll for the listings below */
-.rv{opacity:0;transform:translateY(46px) rotate(var(--rr,0deg)) scale(.96);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--rd,0s)}
-.rv.in{opacity:1;transform:none}
-h2.rv{transform:translateX(40px);clip-path:inset(0 0 0 100%);transition:clip-path 1s cubic-bezier(.7,0,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),opacity .6s}
-h2.rv.in{clip-path:inset(0 0 0 0);transform:none}
+.mzr{opacity:0;transform:translateY(46px) rotate(var(--rr,0deg)) scale(.96);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--rd,0s)}
+.mzr.mzv{opacity:1;transform:none}
+h2.mzr{transform:translateX(50px)}
 ::view-transition-old(root){animation:vtout .45s cubic-bezier(.7,0,.3,1) both}
 ::view-transition-new(root){animation:vtin .6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes vtout{to{opacity:0;transform:scale(.94) translateY(-20px);filter:blur(4px)}}
 @keyframes vtin{from{clip-path:circle(0% at 50% 100%)}to{clip-path:circle(150% at 50% 100%)}}
-@media (prefers-reduced-motion:reduce){#story{height:auto}.stg{position:relative;height:auto;min-height:100svh}.villa,.cap,.pnl,.fph,.glow,.fin{display:none}.rv{opacity:1;transform:none;clip-path:none}}
+@media (prefers-reduced-motion:reduce){#story{height:auto}.stg{position:relative;height:auto;min-height:100svh}.villa,.cap,.pnl,.fph,.glow,.fin{display:none}.mzr{opacity:1;transform:none;clip-path:none}}
 </style>
 <link rel="icon" href="logo.png"><meta name="description" content="معالم الديرة للعقارات: عقارات للبيع والإيجار في مملكة البحرين، مع حجز موعد معاينة وخريطة للمواقع.">
 
@@ -230,8 +229,8 @@ table{width:100%;border-collapse:collapse;margin-top:8px}th,td{text-align:start;
 <div class="cap" id="c1"><h2>نبني ثقتك <b>طابقاً طابقاً</b></h2><p>من الأساس حتى تسليم المفتاح</p></div>
 <div class="cap" id="c2"><h2>عقارات <b>حقيقية</b> في كل البحرين</h2><div class="cnt"><div><b id="n0">0</b><span>عقار معروض</span></div><div><b id="n1">0</b><span>محافظات</span></div><div><b id="n2">0</b><span>منطقة</span></div></div></div>
 <div class="fph" id="f0"></div><div class="fph" id="f1"></div><div class="fph" id="f2"></div>
-<div class="pnl r" id="pr"><small>تملّك</small><h3>للبيع<em id="ns">0 عقار</em></h3><button type="button" data-a="deal" data-v="sale" data-go="1">تصفح عقارات البيع</button></div>
-<div class="pnl l" id="pl"><small>استأجر</small><h3>للإيجار<em id="nr">0 عقار</em></h3><button type="button" data-a="deal" data-v="rent" data-go="1">تصفح عقارات الإيجار</button></div>
+<div class="pnl r" id="pr"><small>تملّك</small><h3>للبيع<em id="ns">0 عقار</em></h3><button type="button" data-a="deal" data-v="sale" data-go="1">عقارات البيع</button></div>
+<div class="pnl l" id="pl"><small>استأجر</small><h3>للإيجار<em id="nr">0 عقار</em></h3><button type="button" data-a="deal" data-v="rent" data-go="1">عقارات الإيجار</button></div>
 <div class="fin" id="fin"><h2>تفضّل بالدخول</h2><p>اختر عقارك واحجز موعد معاينتك</p></div>
 <div class="s-down" id="sdn"><i></i>مرّر للأسفل</div>
 <button type="button" class="s-skip" id="skip">تخطَّ المقدمة ↓</button>
@@ -707,7 +706,7 @@ el.glow=st.querySelector('.glow');
 let N={all:0,gov:0,area:0,sale:0,rent:0},filled=0;
 const GOV={'المنامة':1,'الجفير':1,'السيف':1,'العدلية':1,'الحورة':1,'القضيبية':1,'أم الحصم':1,'السنابس':1,'جدحفص':1,'جد علي':1,'توبلي':1,'سترة':1,'العكر':1,'المحرق':2,'البسيتين':2,'عراد':2,'الحد':2,'الدير':2,'سماهيج':2,'قلالي':2,'أمواج':2,'ديار المحرق':2,'سار':3,'البديع':3,'الجنبية':3,'الدراز':3,'بني جمرة':3,'باربار':3,'الجسرة':3,'الهملة':3,'مدينة حمد':3,'مدينة سلمان':3,'عالي':3,'سلماباد':3,'الحجر':3,'الرفاع':4,'مدينة عيسى':4,'سند':4,'عسكر':4,'جو':4,'الزلاق':4};
 const data=()=>{try{const l=window.__mz.props();if(!l.length)return;N.all=l.length;N.sale=l.filter(p=>p.deal!=='rent').length;N.rent=l.filter(p=>p.deal==='rent').length;const a=new Set(l.map(p=>p.area));N.area=a.size;N.gov=new Set([...a].map(x=>GOV[x]).filter(Boolean)).size||4;
-$('ns').textContent=N.sale+' عقار';$('nr').textContent=N.rent+' عقار';
+$('ns').textContent=N.sale+' عقاراً';$('nr').textContent=N.rent+' عقاراً';
 if(!filled){const ph=l.filter(p=>p.pics&&p.pics[0]).slice(0,3);if(ph.length===3){ph.forEach((p,i)=>{const im=new Image();im.src=p.pics[0];im.alt='';im.loading='lazy';el.f[i].appendChild(im)});filled=1}}}catch{}};
 const T=(e,s)=>{e.style.transform=s};
 const show=()=>{let v=0;try{v=window.__mz.tab()==='ex'}catch{}st.hidden=!v;document.body.classList.toggle('st',v)};
@@ -722,7 +721,7 @@ T(el.b1,`translateY(${(1-b1)*140}px)`);el.b1.style.opacity=b1;
 T(el.b2,`translateY(${-(1-b2)*260}px) rotate(${(1-b2)*-6}deg)`);el.b2.style.opacity=b2;
 T(el.par,`scaleY(${pa})`);el.par.style.transformOrigin='50% 100%';el.par.style.opacity=pa;
 T(el.bar,`translateY(${(1-br)*70}px)`);el.bar.style.opacity=br;
-el.win.style.fill=`rgb(${43+wi*(255-43)|0},${61+wi*(214-61)|0},${82+wi*(140-82)|0})`;el.win.style.filter=wi>.05?`drop-shadow(0 0 ${wi*8}px rgba(255,214,140,.9))`:'none';
+el.win.style.opacity=b2;$('vdoor').style.opacity=b1;el.win.style.fill=`rgb(${43+wi*(255-43)|0},${61+wi*(214-61)|0},${82+wi*(140-82)|0})`;el.win.style.filter=wi>.05?`drop-shadow(0 0 ${wi*8}px rgba(255,214,140,.9))`:'none';
 T(el.palm,`scale(${pm})`);el.palm.style.transformOrigin='70% 100%';el.palm.style.opacity=pm;
 // captions
 const c1=R(p,.13,.2)*(1-R(p,.29,.34));el.c1.style.opacity=c1;T(el.c1,`translateY(${(1-R(p,.13,.2))*40-R(p,.29,.34)*40}px)`);
@@ -731,11 +730,11 @@ const k=O(R(p,.36,.48));num($('n0'),N.all,k);num($('n1'),N.gov,k);num($('n2'),N.
 // floating listing photos (content of the site)
 el.f.forEach((f,i)=>{const a=R(p,.37+i*.03,.45+i*.03),o=R(p,.52,.58);f.style.opacity=a*(1-o);const x=[-30,32,-4][i],y=[52,46,70][i],rt=[-9,8,-3][i];f.style.left=`calc(50% + ${x}vw - min(17vw,100px))`;f.style.top=`${y-(p-.4)*60}vh`;T(f,`rotate(${rt*(1-a*.5)}deg) scale(${.7+a*.3})`)});
 // split panels like doors of a showroom
-const sp=E(R(p,.55,.64))*(1-E(R(p,.74,.8)));T(el.pr,`translateX(${(1-sp)*105}%)`);T(el.pl,`translateX(${-(1-sp)*105}%)`);
+const sp=E(R(p,.53,.6))*(1-E(R(p,.74,.8)));T(el.pr,`translateX(${(1-sp)*105}%)`);T(el.pl,`translateX(${-(1-sp)*105}%)`);
 el.pr.style.pointerEvents=el.pl.style.pointerEvents=sp>.9?'auto':'none';
 // villa: centre & shrink during panels, then zoom into the door
-const zs=E(R(p,.8,.96)),dz=E(R(p,.78,.88));const sc=(1-sp*.42)*(1+zs*11);
-T(el.villa,`translateX(-50%) translateY(${sp*-6}vh) scale(${sc})`);
+const zs=E(R(p,.8,.96)),dz=E(R(p,.78,.88));const sc=(1-sp*.72)*(1+zs*11);
+T(el.villa,`translateX(-50%) translateY(${sp*-28}vh) scale(${sc})`);
 T(el.dl,`scaleX(${1-dz*.92})`);el.dl.style.transformOrigin='0% 50%';T(el.dr,`scaleX(${1-dz*.92})`);el.dr.style.transformOrigin='100% 50%';
 el.glow.style.opacity=R(p,.84,.94);el.fin.style.opacity=R(p,.9,.96);T(el.fin,`translateY(${(1-R(p,.9,.96))*30}px)`);
 el.villa.style.opacity=1-R(p,.95,1)};
@@ -746,8 +745,8 @@ $('skip').onclick=toApp;st.addEventListener('click',e=>{if(e.target.closest('[da
 setInterval(()=>{const w=st.hidden;show();data();if(w!==st.hidden)req()},500);show();data();req();
 // reveal the listings as they enter the screen
 if(RM||!('IntersectionObserver' in window))return;
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
-const tag=()=>{const L=document.querySelectorAll('#app .pc:not(.rv),#app h2:not(.rv),#app .gv button:not(.rv),#app .card:not(.rv):not(.pc)');let i=0;L.forEach(e=>{e.classList.add('rv');if(e.classList.contains('pc')){e.style.setProperty('--rr',(i%2?2:-2)+'deg');e.style.setProperty('--rd',(i%3)*.08+'s');i++}io.observe(e)})};
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('mzv');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+const tag=()=>{const L=document.querySelectorAll('#app .pc:not(.mzr),#app h2:not(.mzr),#app .gv button:not(.mzr),#app .card:not(.mzr):not(.pc)');let i=0;L.forEach(e=>{e.classList.add('mzr');if(e.classList.contains('pc')){e.style.setProperty('--rr',(i%2?2:-2)+'deg');e.style.setProperty('--rd',(i%3)*.08+'s');i++}io.observe(e)})};
 new MutationObserver(tag).observe(document.getElementById('app'),{childList:true,subtree:true});tag();
 })();
 </script></body></html>
