@@ -114,7 +114,7 @@ body.st #app .hero{display:none}
 .z-cap .z-eb span{letter-spacing:.1em}
 .z-logo{display:block;width:min(74vw,360px);height:auto}
 .z-shine{position:relative;display:block;font-style:normal;clip-path:inset(0 0 0 100%);animation:zwipe 1.6s .2s cubic-bezier(.65,0,.35,1) forwards;filter:drop-shadow(0 12px 40px rgba(221,186,141,.15))}
-.z-shine:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,240,210,.55) 50%,transparent 65%);background-size:250% 100%;background-position:120% 0;mix-blend-mode:overlay;-webkit-mask:url(logo-mark.png) center/100% 100% no-repeat;mask:url(logo-mark.png) center/100% 100% no-repeat;animation:zsheen 1.8s 1.6s ease-in-out forwards}
+.z-shine:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,240,210,.55) 50%,transparent 65%);background-size:250% 100%;background-position:120% 0;mix-blend-mode:overlay;-webkit-mask:url(v2/logo-mark.png) center/100% 100% no-repeat;mask:url(v2/logo-mark.png) center/100% 100% no-repeat;animation:zsheen 1.8s 1.6s ease-in-out forwards}
 @keyframes zwipe{to{clip-path:inset(0 0 0 0)}}@keyframes zsheen{to{background-position:-30% 0}}
 .z-fl .z-logo{width:min(54vw,250px)}
 .z-fl{clip-path:inset(0 0 0 100%)}
@@ -824,7 +824,7 @@ const render=p=>{const W=innerWidth,H=st.querySelector('.z-stg').clientHeight;
   if(L){T(fe,'none');fe.style.maskImage=fe.style.webkitMaskImage='';Op(fe,j===i?1:R(f,.35,.75));return}
   T(fe,`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(5)})`);
   if(j===i+1){let mk='',a;
-   if(g.t==='z'){a=R(f,.3,.78);const m=lp(35,140,E(R(f,.3,1)));if(f<.985)mk=`radial-gradient(ellipse 50% 50% at 50% 50%,#000 ${m.toFixed(1)}%,transparent ${(m+45).toFixed(1)}%)`}
+   if(g.t==='z'){a=R(f,.25,.7);const m=lp(20,100,E(R(f,.2,1)));if(f<.985)mk=`radial-gradient(ellipse 50% 50% at 50% 50%,#000 ${m.toFixed(1)}%,transparent ${(m+45).toFixed(1)}%)`}
    else{a=R(f,.12,.62);const m=lp(0,100,E(R(f,.1,.95)));if(f<.985)mk=`linear-gradient(to left,transparent ${(40-m*.4).toFixed(1)}%,#000 ${(78-m*.78).toFixed(1)}%)`}
    fe.style.maskImage=fe.style.webkitMaskImage=mk;Op(fe,a)}
   else{fe.style.maskImage=fe.style.webkitMaskImage='';Op(fe,1)}});
