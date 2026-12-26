@@ -202,8 +202,7 @@ body.st #app .hero{display:none}
 @media (min-width:900px){#zfin{padding-bottom:80px}}
 .z-f[data-i="0"]{clip-path:none}
 
-.z-f img{-webkit-mask-image:none!important;mask-image:none!important}
-.z-vig{background:linear-gradient(to top,rgba(9,17,25,.92) 0%,rgba(9,17,25,.55) 28%,rgba(9,17,25,0) 52%),linear-gradient(to bottom,rgba(9,17,25,.5),rgba(9,17,25,0) 20%)!important}
+.z-light{position:absolute;left:0;top:0;z-index:2;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px rgba(255,255,255,.9),0 0 40px 14px rgba(170,205,240,.55);opacity:0;pointer-events:none;will-change:transform,opacity}
 </style>
 <link rel="icon" href="logo.png"><meta name="description" content="معالم الديرة للعقارات: عقارات للبيع والإيجار في مملكة البحرين، مع حجز موعد معاينة وخريطة للمواقع.">
 
@@ -358,13 +357,13 @@ table{width:100%;border-collapse:collapse;margin-top:8px}th,td{text-align:start;
 </style><style>.gov{gap:8px}.gov button{grid-template-columns:46px minmax(0,1fr);column-gap:8px;align-items:center;align-content:center;padding:8px 10px;border-radius:14px;min-height:0;line-height:1.3;box-shadow:0 3px 8px #0002}.gov button::before{mask-size:44px;-webkit-mask-size:44px}.gov .gm{grid-row:1/4;grid-column:1;width:46px;height:50px;margin:0}.gov b,.gov small,.gov span{grid-column:2}.gov b{font-size:.84rem}.gov small,.gov span{font-size:.7rem}</style></head><body><svg id="bgl" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true"></svg>
 <div id="demo" class="demo"></div><header id="top" class="top"></header><section id="story" aria-label="مقدمة معالم الديرة"><div class="z-stg">
 <div class="z-cam" id="zcam"><div class="z-f" data-i="0"><img src="v2/s/s0.webp" alt="حي سكني ليلاً يربط بين الأرض والبيت والعمارة" decoding="async" fetchpriority="high"></div><div class="z-f" data-i="1"><img src="v2/s/s1.webp" alt="قطعة أرض مخططة" decoding="async" ></div><div class="z-f" data-i="2"><img src="v2/s/s2.webp" alt="بيت بحريني" decoding="async" ></div><div class="z-f" data-i="3"><img src="v2/s/s3.webp" alt="عمارة سكنية" decoding="async" ></div><div class="z-f" data-i="4"><img src="v2/s/s4.webp" alt="شقة وعائلة" decoding="async" ></div><div class="z-f" data-i="5"><img src="v2/s/s5.webp" alt="شاشة تعرض شعار معالم الديرة" decoding="async" ></div></div>
-<div class="z-vig" id="zvig"></div>
+<div class="z-light" id="zlight"></div><div class="z-vig" id="zvig"></div>
 <div class="z-cap z-c0" id="zc0"><span class="z-eb">معالم الديرة للعقارات</span><h2>رحلتك العقارية<br>تبدأ بخطوة</h2><p class="z-hint"><i></i>مرّر لتبدأ الرحلة</p></div>
 <div class="z-cap" id="zc1"><span class="z-eb"><b class="z-n">01</b> الأرض</span><h2>رحلتك العقارية <em>تبدأ من هنا</em></h2><p>أراضٍ سكنية واستثمارية في مختلف المناطق</p></div>
 <div class="z-cap" id="zc2"><span class="z-eb"><b class="z-n">02</b> البيت</span><h2>إلى <em>بيت العائلة</em></h2><p>فلل وبيوت للبيع والإيجار في محافظات البحرين الأربع</p></div>
 <div class="z-cap" id="zc3"><span class="z-eb"><b class="z-n">03</b> العمارة</span><h2>ومن البيت <em>إلى العمارة</em></h2><p>بنايات سكنية واستثمارية بدخل ثابت</p></div>
 <div class="z-cap" id="zc4"><span class="z-eb"><b class="z-n">04</b> الشقة</span><h2>شقة <em>على مقاسك</em></h2><p><b id="zall">—</b> عقاراً معروضاً الآن في <b id="zar">—</b> منطقة</p></div>
-<div class="z-fin" id="zfin"><div class="z-ty"><button type="button" data-a="type" data-v="villa" data-go="1">فلل <span data-c="villa">—</span></button><button type="button" data-a="type" data-v="tower" data-go="1">شقق <span data-c="tower">—</span></button><button type="button" data-a="type" data-v="bldg" data-go="1">بنايات <span data-c="bldg">—</span></button></div><div class="z-fb"><button type="button" class="z-b1" id="zgo">تصفّح العقارات</button><button type="button" class="z-b2" id="zcall">تواصل معنا</button></div></div>
+<div class="z-fin" id="zfin"><h2>تصفّح عقاراتك <em>من هنا</em></h2><div class="z-ty"><button type="button" data-a="type" data-v="villa" data-go="1">فلل <span data-c="villa">—</span></button><button type="button" data-a="type" data-v="tower" data-go="1">شقق <span data-c="tower">—</span></button><button type="button" data-a="type" data-v="bldg" data-go="1">بنايات <span data-c="bldg">—</span></button></div><div class="z-fb"><button type="button" class="z-b1" id="zgo">تصفّح العقارات</button><button type="button" class="z-b2" id="zcall">تواصل معنا</button></div></div>
 <div class="z-prg"><b id="zprg"></b></div>
 <div class="z-chap" id="zchap"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="z-cl" id="zcl"><small id="zcn">01</small><span id="zct">الأرض</span><em id="zcs">رحلة تبدأ من الأرض</em></div>
 <button type="button" class="z-skp" id="zskip">تخطَّ المقدمة ↓</button>
@@ -841,17 +840,19 @@ const Op=(e,v)=>{e.style.opacity=v;e.style.visibility=v<=0?'hidden':'visible'},T
 // One continuous camera move through the six frames: the overview flies down to the plot, the camera slides
 // on to the house and the building, flies into the lit window, then into the television.
 // u,v: where the next frame opens inside this one; w: its size; t:'z' fly in, 'p' slide sideways, 'e' the end.
-const CH=[{ar:756/634,u:.31,v:.9,w:.3,t:'z',fx:.42,fy:.55},{ar:756/560,u:.5,v:.5,w:1,t:'p',fx:.6,fy:.5},{ar:756/537,u:.5,v:.5,w:1,t:'p',fx:.5,fy:.5},{ar:756/642,u:.516,v:.325,w:.28,t:'z',fx:.5,fy:.45},{ar:636/416,u:.264,v:.512,w:.32,t:'z',fx:.45,fy:.5},{ar:756/810,u:.5,v:.5,w:1,t:'e',fx:.5,fy:.36}];
-const N=CH.length,F=q('.z-f'),IM=F.map(f=>f.querySelector('img'));
+// The six frames are treated as one place. In each frame the light line enters at (eu,ev) and leaves at (u,v);
+// the next frame is laid so that its entry sits exactly on this frame's exit, and the camera travels along
+// the line from one to the other, so the glowing point never jumps.
+const CH=[{ar:756/634,eu:.31,ev:.9,u:.31,v:.9,w:.26},{ar:756/560,eu:.86,ev:.98,u:.78,v:.42,w:.5},{ar:756/537,eu:.1,ev:.92,u:.5,v:.6,w:.5},{ar:756/642,eu:.5,ev:.97,u:.516,v:.325,w:.26},{ar:636/416,eu:.8,ev:.32,u:.264,v:.51,w:.38},{ar:756/810,eu:.73,ev:.77,u:.5,v:.5,w:1}];
+const N=CH.length,F=q('.z-f'),IM=F.map(f=>f.querySelector('img')),dotE=$('zlight');
 let G=[];
-// every frame covers the whole screen; fx,fy is the part kept in view
-const layout=()=>{const W=innerWidth,H=st.querySelector('.z-stg').clientHeight;let X=0,Y=0,S=1;G=[];
- CH.forEach((c,i)=>{let dw,dh;if(W/H>c.ar){dw=W;dh=W/c.ar}else{dh=H;dw=H*c.ar}
-  const left=cl(W/2-c.fx*dw,W-dw,0),top=cl(H/2-c.fy*dh,H-dh,0),im=IM[i];im.style.width=dw+'px';im.style.height=dh+'px';im.style.left=left+'px';im.style.top=top+'px';F[i].style.width=W+'px';F[i].style.height=H+'px';
-  const tx=left+c.u*dw,ty=top+c.v*dh;
-  if(c.t==='z'){const P=[(tx-c.w*W/2)/(1-c.w),(ty-c.w*H/2)/(1-c.w)];G.push({X,Y,S,w:c.w,P,t:'z'});X+=S*(tx-c.w*W/2);Y+=S*(ty-c.w*H/2);S*=c.w}
-  else if(c.t==='p'){const dx=-.62*W;G.push({X,Y,S,dx,t:'p'});X+=S*dx}
-  else G.push({X,Y,S,t:'e'})})};
+const layout=()=>{const W=innerWidth,H=st.querySelector('.z-stg').clientHeight,mob=W<760;
+ const RC=CH.map((c,i)=>{let dw=mob?W:Math.min(W*.86,H*.7*c.ar),dh=dw/c.ar;const mh=mob?H*.56:H*.72;if(dh>mh){dh=mh;dw=dh*c.ar}
+  const left=(W-dw)/2,top=Math.max(H*.1,H*(mob?.4:.44)-dh/2),im=IM[i];im.style.width=dw+'px';im.style.height=dh+'px';im.style.left=left+'px';im.style.top=top+'px';F[i].style.width=W+'px';F[i].style.height=H+'px';
+  return{ex:left+c.eu*dw,ey:top+c.ev*dh,tx:left+c.u*dw,ty:top+c.v*dh}});
+ let X=0,Y=0,S=1;G=[];
+ CH.forEach((c,i)=>{const r=RC[i];if(i===N-1){G.push({X,Y,S,t:'e',ex:r.ex,ey:r.ey});return}
+  const n=RC[i+1],ox=r.tx-c.w*n.ex,oy=r.ty-c.w*n.ey;G.push({X,Y,S,w:c.w,P:[ox/(1-c.w),oy/(1-c.w)],t:'z',ex:r.ex,ey:r.ey,tx:r.tx,ty:r.ty});X+=S*ox;Y+=S*oy;S*=c.w})};
 // timeline
 const I0=.04,I1=.93,SL=(I1-I0)/(N-1),HOLD=.34;
 const zOf=p=>{if(p<=I0)return 0;if(p>=I1)return N-1;const u=(p-I0)/SL,k=Math.floor(u),t=u-k;return k+E(R(t,HOLD,1))};
@@ -877,10 +878,12 @@ const render=p=>{const W=innerWidth,H=st.querySelector('.z-stg').clientHeight;
   if(L){T(fe,'none');fe.style.maskImage=fe.style.webkitMaskImage='';Op(fe,j===i?1:R(f,.35,.75));return}
   T(fe,`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(5)})`);
   if(j===i+1){let mk='',a;
-   if(g.t==='z'){a=R(f,.25,.7);const m=lp(20,100,E(R(f,.2,1)));if(f<.985)mk=`radial-gradient(ellipse 50% 50% at 50% 50%,#000 ${m.toFixed(1)}%,transparent ${(m+45).toFixed(1)}%)`}
+   if(g.t==='z'){const gn=G[j],dg=Math.hypot(W,H);a=R(f,.1,.5);const m=lp(0,dg*1.3,E(R(f,.08,.98)));if(f<.985)mk=`radial-gradient(circle at ${gn.ex.toFixed(1)}px ${gn.ey.toFixed(1)}px,#000 ${m.toFixed(1)}px,transparent ${(m+dg*.35).toFixed(1)}px)`}
    else{a=R(f,.12,.62);const m=lp(0,100,E(R(f,.1,.95)));if(f<.985)mk=`linear-gradient(to left,transparent ${(40-m*.4).toFixed(1)}%,#000 ${(78-m*.78).toFixed(1)}%)`}
    fe.style.maskImage=fe.style.webkitMaskImage=mk;Op(fe,a)}
-  else{fe.style.maskImage=fe.style.webkitMaskImage='';Op(fe,1)}});
+  else{fe.style.maskImage=fe.style.webkitMaskImage='';Op(fe,j===i&&g.t==='z'?1-R(f,.7,1):1)}});
+ // a glowing point rides the line from one frame into the next
+ if(g.t==='z'&&!L){const sx=(g.X+g.S*g.tx-VX)/VS,sy=(g.Y+g.S*g.ty-VY)/VS,a=Math.sin(Math.PI*Math.min(1,f*1.15));dotE.style.opacity=a;T(dotE,`translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0)`)}else dotE.style.opacity=0;
  // captions rest with the camera on each frame
  caps.forEach((c,k)=>{const a=I0+k*SL;k===0?capA(c,p,-1,0,a+SL*HOLD*.6,a+SL*HOLD):capA(c,p,a-.012,a+.004,a+SL*HOLD*.8,a+SL*HOLD+.012)});
  // finale over the sea
