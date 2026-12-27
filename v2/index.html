@@ -204,6 +204,9 @@ body.st #app .hero{display:none}
 
 .z-light{position:absolute;left:0;top:0;z-index:2;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px rgba(255,255,255,.9),0 0 40px 14px rgba(170,205,240,.55);opacity:0;pointer-events:none;will-change:transform,opacity}
 .z-f{overflow:visible!important;width:auto}
+.z-bgs{position:absolute;inset:0;overflow:hidden;z-index:0}.z-bg{position:absolute;inset:-10%;background-size:cover;background-position:center;opacity:0;will-change:opacity,transform}
+.z-cam{z-index:1}
+.z-bgs::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(11,21,32,.35),rgba(11,21,32,.15) 40%,rgba(11,21,32,.6))}
 </style>
 <link rel="icon" href="logo.png"><meta name="description" content="معالم الديرة للعقارات: عقارات للبيع والإيجار في مملكة البحرين، مع حجز موعد معاينة وخريطة للمواقع.">
 
@@ -357,7 +360,7 @@ table{width:100%;border-collapse:collapse;margin-top:8px}th,td{text-align:start;
 .act{grid-template-columns:1fr!important}.pin{position:absolute;width:26px;height:26px;transform:translate(-50%,-100%);border-radius:50% 50% 50% 0;rotate:-45deg;translate:0 -4px;background:var(--a);border:3px solid #fff;box-shadow:0 4px 10px #0005}.pin::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}
 </style><style>.gov{gap:8px}.gov button{grid-template-columns:46px minmax(0,1fr);column-gap:8px;align-items:center;align-content:center;padding:8px 10px;border-radius:14px;min-height:0;line-height:1.3;box-shadow:0 3px 8px #0002}.gov button::before{mask-size:44px;-webkit-mask-size:44px}.gov .gm{grid-row:1/4;grid-column:1;width:46px;height:50px;margin:0}.gov b,.gov small,.gov span{grid-column:2}.gov b{font-size:.84rem}.gov small,.gov span{font-size:.7rem}</style></head><body><svg id="bgl" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true"></svg>
 <div id="demo" class="demo"></div><header id="top" class="top"></header><section id="story" aria-label="مقدمة معالم الديرة"><div class="z-stg">
-<div class="z-cam" id="zcam"><div class="z-f" data-i="0"><img src="v2/s/t0.webp" alt="حي سكني ليلاً يربط بين الأرض والبيت والعمارة" decoding="async" fetchpriority="high"></div><div class="z-f" data-i="1"><img src="v2/s/t1.webp" alt="قطعة أرض مخططة" decoding="async" ></div><div class="z-f" data-i="2"><img src="v2/s/t2.webp" alt="بيت بحريني" decoding="async" ></div><div class="z-f" data-i="3"><img src="v2/s/t3.webp" alt="عمارة سكنية" decoding="async" ></div><div class="z-f" data-i="4"><img src="v2/s/t4.webp" alt="غرفة معيشة في شقة" decoding="async" ></div><div class="z-f" data-i="5"><img src="v2/s/t5.webp" alt="إطلالة ليلية على المدينة وشعار معالم الديرة" decoding="async" ></div></div>
+<div class="z-bgs"><div class="z-bg" style="background-image:url(v2/s/b0.webp)"></div><div class="z-bg" style="background-image:url(v2/s/b1.webp)"></div><div class="z-bg" style="background-image:url(v2/s/b2.webp)"></div><div class="z-bg" style="background-image:url(v2/s/b3.webp)"></div><div class="z-bg" style="background-image:url(v2/s/b4.webp)"></div><div class="z-bg" style="background-image:url(v2/s/b5.webp)"></div></div><div class="z-cam" id="zcam"><div class="z-f" data-i="0"><img src="v2/s/t0.webp" alt="حي سكني ليلاً يربط بين الأرض والبيت والعمارة" decoding="async" fetchpriority="high"></div><div class="z-f" data-i="1"><img src="v2/s/t1.webp" alt="قطعة أرض مخططة" decoding="async" ></div><div class="z-f" data-i="2"><img src="v2/s/t2.webp" alt="بيت بحريني" decoding="async" ></div><div class="z-f" data-i="3"><img src="v2/s/t3.webp" alt="عمارة سكنية" decoding="async" ></div><div class="z-f" data-i="4"><img src="v2/s/t4.webp" alt="غرفة معيشة في شقة" decoding="async" ></div><div class="z-f" data-i="5"><img src="v2/s/t5.webp" alt="إطلالة ليلية على المدينة وشعار معالم الديرة" decoding="async" ></div></div>
 <div class="z-light" id="zlight"></div><div class="z-vig" id="zvig"></div>
 <div class="z-cap z-c0" id="zc0"><span class="z-eb">معالم الديرة للعقارات</span><h2>رحلتك العقارية<br>تبدأ بخطوة</h2><p class="z-hint"><i></i>مرّر لتبدأ الرحلة</p></div>
 <div class="z-cap" id="zc1"><span class="z-eb"><b class="z-n">01</b> الأرض</span><h2>رحلتك العقارية <em>تبدأ من هنا</em></h2><p>أراضٍ سكنية واستثمارية في مختلف المناطق</p></div>
@@ -842,7 +845,7 @@ const Op=(e,v)=>{e.style.opacity=v;e.style.visibility=v<=0?'hidden':'visible'},T
 // next frame is placed so that its line starts exactly where this one ends. A ball of light travels the whole
 // line at an even speed as you scroll, and the camera glides with it in one straight, unbroken move.
 const CH=[{"ar":3.223,"p":[[0.14,0.585]]},{"ar":3.6324,"p":[[0.342,0.992],[0.417,0.892],[0.499,0.77],[0.573,0.676],[0.595,0.603],[0.565,0.541],[0.495,0.514]]},{"ar":2.6405,"p":[[0.231,1.0],[0.246,0.947],[0.268,0.888],[0.333,0.837],[0.383,0.815],[0.428,0.78],[0.467,0.733],[0.495,0.668]]},{"ar":3.5183,"p":[[0.552,0.997],[0.545,0.804],[0.542,0.639],[0.539,0.49],[0.534,0.28]]},{"ar":3.1402,"p":[[0.363,0.988],[0.283,0.953],[0.216,0.871],[0.202,0.766],[0.238,0.692],[0.312,0.661],[0.353,0.657],[0.394,0.603]]},{"ar":3.2621,"p":[[0.804,0.66],[0.789,0.745],[0.707,0.806],[0.651,0.842],[0.662,0.903],[0.704,0.939]]}];
-const N=CH.length,F=q('.z-f'),IM=F.map(f=>f.querySelector('img')),dotE=$('zlight');
+const BG=q('.z-bg');const N=CH.length,F=q('.z-f'),IM=F.map(f=>f.querySelector('img')),dotE=$('zlight');
 const I0=.04,I1=.93;
 let G=[],PT=[],LC=[],LT=1,FA=[],FB=[],PA=[],PB=[],CHP=[[0,1],[0,1],[0,1],[0,1],[0,1]],MOB=false,lastC=-1;
 const layout=()=>{const W=innerWidth,H=st.querySelector('.z-stg').clientHeight,mob=W<760;MOB=mob;
@@ -881,6 +884,7 @@ const render=p=>{const W=innerWidth,H=st.querySelector('.z-stg').clientHeight;
   const x=sx(G[j].ix),y=sy(G[j].iy);T(fe,L?'none':`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${Z.toFixed(4)})`);
   let mk='';if(v<.999&&!L){const jw=l<FA[j]?at(FA[j]):at(FB[j]),m=lp(0,dg*1.15,E(v));mk=`radial-gradient(circle at ${(jw[0]-G[j].ix).toFixed(1)}px ${(jw[1]-G[j].iy).toFixed(1)}px,#000 ${m.toFixed(1)}px,transparent ${(m+dg*.3).toFixed(1)}px)`}
   fe.style.maskImage=fe.style.webkitMaskImage=mk;Op(fe,cl(v*1.25))});
+ BG.forEach((b,k)=>{const v=vis[k]/(sw||1);b.style.opacity=v.toFixed(3);b.style.transform=`scale(${(1.35+.08*Math.sin(l/LT*6)).toFixed(3)})`});
  // the ball of light
  if(!L){const a=R(p,I0-.02,I0+.01)*(1-R(p,I1,I1+.02));dotE.style.opacity=a;T(dotE,`translate3d(${sx(B[0]).toFixed(1)}px,${sy(B[1]).toFixed(1)}px,0)`)}else dotE.style.opacity=0;
  // captions rest with the camera on each frame
