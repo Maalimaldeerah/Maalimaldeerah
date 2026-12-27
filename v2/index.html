@@ -209,6 +209,24 @@ body.st #app .hero{display:none}
 .z-bgs::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(11,21,32,.35),rgba(11,21,32,.15) 40%,rgba(11,21,32,.6))}
 .z-f img{-webkit-mask-image:none!important;mask-image:none!important}
 .z-vig{background:linear-gradient(to top,rgba(9,17,25,.9) 0%,rgba(9,17,25,.55) 26%,rgba(9,17,25,0) 50%),linear-gradient(to bottom,rgba(9,17,25,.45),rgba(9,17,25,0) 18%)!important;z-index:2}
+
+/* band: the pictures at their own size, pinned under the header; the page carries on right below them */
+#story{position:sticky;top:0;z-index:6;height:auto!important;background:#0f1d2a;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#story .z-stg{position:relative!important;top:auto!important;height:calc(var(--bh,200px) + 128px);background:#0f1d2a!important}
+#story .z-cam{top:0;bottom:auto;height:var(--bh,200px)}
+#story .z-bgs,#story .z-vig,#story .z-cl,#story .z-skp{display:none!important}
+#story .z-cap{top:calc(var(--bh,200px) + 22px);bottom:auto;right:16px;left:16px}
+#story .z-cap .z-eb{margin-bottom:4px;font-size:.72rem}
+#story .z-cap h2,#story .z-c0 h2{font-size:clamp(1.15rem,5.2vw,1.9rem);margin:0 0 4px;line-height:1.3}
+#story .z-cap h2 br{display:none}
+#story .z-cap p{font-size:clamp(.8rem,3.4vw,1rem);line-height:1.6}
+#story .z-c0 .z-hint{display:none}
+#story .z-chap{top:calc(var(--bh,200px) + 8px);bottom:auto;right:16px;left:16px}
+#story #zfin{top:var(--bh,200px);bottom:0;height:auto;inset:auto 0 0 0;padding:26px 16px 12px!important;justify-content:center!important;gap:8px;background:none!important}
+#story #zfin h2{font-size:clamp(1.1rem,5vw,1.7rem)!important;margin:0}
+#story #zfin .z-ty{display:none}
+#story .z-light{z-index:3}
+@media (min-width:760px){#story .z-stg{height:calc(var(--bh,200px) + 150px)}}
 </style>
 <link rel="icon" href="logo.png"><meta name="description" content="معالم الديرة للعقارات: عقارات للبيع والإيجار في مملكة البحرين، مع حجز موعد معاينة وخريطة للمواقع.">
 
@@ -364,7 +382,7 @@ table{width:100%;border-collapse:collapse;margin-top:8px}th,td{text-align:start;
 <div id="demo" class="demo"></div><header id="top" class="top"></header><section id="story" aria-label="مقدمة معالم الديرة"><div class="z-stg">
 <div class="z-bgs"><div class="z-bg" style="background-image:url(v2/s/b0.webp)"></div><div class="z-bg" style="background-image:url(v2/s/b1.webp)"></div><div class="z-bg" style="background-image:url(v2/s/b2.webp)"></div><div class="z-bg" style="background-image:url(v2/s/b3.webp)"></div><div class="z-bg" style="background-image:url(v2/s/b4.webp)"></div><div class="z-bg" style="background-image:url(v2/s/b5.webp)"></div></div><div class="z-cam" id="zcam"><div class="z-f" data-i="0"><img src="v2/s/u0.webp" alt="حي سكني ليلاً يربط بين الأرض والبيت والعمارة" decoding="async" fetchpriority="high"></div><div class="z-f" data-i="1"><img src="v2/s/u1.webp" alt="قطعة أرض مخططة" decoding="async" ></div><div class="z-f" data-i="2"><img src="v2/s/u2.webp" alt="بيت بحريني" decoding="async" ></div><div class="z-f" data-i="3"><img src="v2/s/u3.webp" alt="عمارة سكنية" decoding="async" ></div><div class="z-f" data-i="4"><img src="v2/s/u4.webp" alt="غرفة معيشة في شقة" decoding="async" ></div><div class="z-f" data-i="5"><img src="v2/s/u5.webp" alt="إطلالة ليلية على المدينة وشعار معالم الديرة" decoding="async" ></div></div>
 <div class="z-light" id="zlight"></div><div class="z-vig" id="zvig"></div>
-<div class="z-cap z-c0" id="zc0"><span class="z-eb">معالم الديرة للعقارات</span><h2>رحلتك العقارية<br>تبدأ بخطوة</h2><p class="z-hint"><i></i>مرّر لتبدأ الرحلة</p></div>
+<div class="z-cap z-c0" id="zc0"><span class="z-eb">معالم الديرة للعقارات</span><h2>رحلتك العقارية <em>تبدأ بخطوة</em></h2><p class="z-hint"><i></i>مرّر لتبدأ الرحلة</p></div>
 <div class="z-cap" id="zc1"><span class="z-eb"><b class="z-n">01</b> الأرض</span><h2>رحلتك العقارية <em>تبدأ من هنا</em></h2><p>أراضٍ سكنية واستثمارية في مختلف المناطق</p></div>
 <div class="z-cap" id="zc2"><span class="z-eb"><b class="z-n">02</b> البيت</span><h2>إلى <em>بيت العائلة</em></h2><p>فلل وبيوت للبيع والإيجار في محافظات البحرين الأربع</p></div>
 <div class="z-cap" id="zc3"><span class="z-eb"><b class="z-n">03</b> العمارة</span><h2>ومن البيت <em>إلى العمارة</em></h2><p>بنايات سكنية واستثمارية بدخل ثابت</p></div>
@@ -850,9 +868,10 @@ const CH=[{"ar":2.1889,"p":[[0.14,0.397],[0.141,0.476],[0.149,0.557],[0.158,0.63
 const BG=q('.z-bg');const N=CH.length,F=q('.z-f'),IM=F.map(f=>f.querySelector('img')),dotE=$('zlight');
 const I0=.04,I1=.93;
 let G=[],PT=[],LC=[],LT=1,FA=[],FB=[],PA=[],PB=[],CHP=[[0,1],[0,1],[0,1],[0,1],[0,1]],MOB=false,lastC=-1;
-const layout=()=>{const W=innerWidth,H=st.querySelector('.z-stg').clientHeight,mob=W<760;MOB=mob;
+let BH=200;const CAPH=()=>innerWidth<760?128:150;
+const layout=()=>{const W=innerWidth,mob=W<760;MOB=mob;const AR=Math.min(...CH.map(c=>c.ar));BH=Math.round(Math.min(W,1344,innerHeight*.52*AR)/AR);const H=BH;st.style.setProperty('--bh',BH+'px');stg.style.height=(BH+CAPH())+'px';
  let X=0,Y=0;G=[];PT=[];LC=[];FA=[];FB=[];
- CH.forEach((c,i)=>{let dw,dh;if(W/H>c.ar){dw=W;dh=W/c.ar}else{dh=H;dw=H*c.ar}
+ CH.forEach((c,i)=>{let dh=H,dw=H*c.ar;if(dw>W){dw=W;dh=W/c.ar}
   const left=(W-dw)/2,top=(H-dh)/2,im=IM[i];im.style.width=dw+'px';im.style.height=dh+'px';im.style.left='0px';im.style.top='0px';F[i].style.width=dw+'px';F[i].style.height=dh+'px';
   const loc=c.p.map(([u,v])=>[left+u*dw,top+v*dh]);
   if(i){const l=PT[PT.length-1];X=l[0]-loc[0][0];Y=l[1]-loc[0][1]}
@@ -871,7 +890,7 @@ const el={vig:$('zvig'),fin:$('zfin'),prg:$('zprg'),chb:q('#zchap b')};
 let N2={};const ar=n=>Math.round(n).toLocaleString('ar-EG');
 const data=()=>{try{const l=window.__mz.props();if(!l.length)return;N2={};l.forEach(p=>N2[p.type]=(N2[p.type]||0)+1);$('zall').textContent=ar(l.length);$('zar').textContent=ar(new Set(l.map(p=>p.area)).size);q('[data-c]').forEach(e=>e.textContent=ar(N2[e.dataset.c]||0))}catch{}};
 const capA=(e,p,a,b,c,d)=>{const i=R(p,a,b),o=R(p,c,d),v=i*(1-o);Op(e,v);T(e,`translate3d(0,${(1-O(i))*30-o*20}px,0)`)};
-const render=p=>{const W=innerWidth,H=st.querySelector('.z-stg').clientHeight;
+const render=p=>{const W=innerWidth,H=BH;
  el.chb.forEach((b,i)=>T(b,`scaleX(${R(p,CHP[i][0],CHP[i][1])})`));T(el.prg,`scaleX(${p})`);
  const ci=CHP.findIndex(c=>p<c[1]+.0001);if(ci!==lastC&&ci>=0){lastC=ci;$('zcn').textContent='0'+(ci+1);$('zct').textContent=CN[ci];$('zcs').textContent=CS[ci];if(!L)$('zcl').animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'})}
  // intro: the drawn mark opens like a lens onto the first frame
@@ -881,7 +900,7 @@ const render=p=>{const W=innerWidth,H=st.querySelector('.z-stg').clientHeight;
  const vis=G.map((g,k)=>{const d=l<FA[k]?FA[k]-l:l>FB[k]?l-FB[k]:0;return 1-R(d,0,J)});
  let sw=0,fx=0,fy=0;vis.forEach((v,k)=>{sw+=v;fx+=v*G[k].cx;fy+=v*G[k].cy});fx/=sw||1;fy/=sw||1;
  const k0=R(p,I0-.005,I0+.035)*(1-R(p,I1-.035,I1));let hx=0,hy=0;vis.forEach((v,k)=>{hx+=v*cl(B[0],G[k].lo,G[k].hi);hy+=v*cl(B[1],G[k].vlo,G[k].vhi)});hx/=sw||1;hy/=sw||1;const cx=lp(fx,hx,k0),cy=lp(fy,hy,k0);
- const zi=Math.min(1,W/(G[0].dw*.8)),Z=lp(zi,1,E(R(p,0,I0+.05))),VX=cx-W/2,VY=cy-H/2,sx=v=>(v-cx)*Z+W/2,sy=v=>(v-cy)*Z+H/2;
+ const Z=1,VX=cx-W/2,VY=cy-H/2,sx=v=>(v-cx)*Z+W/2,sy=v=>(v-cy)*Z+H/2;
  F.forEach((fe,j)=>{const v=vis[j];if(v<=0){if(fe.style.visibility!=='hidden')fe.style.visibility='hidden';return}
   const x=sx(G[j].ix),y=sy(G[j].iy);T(fe,L?'none':`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${Z.toFixed(4)})`);
   let mk='';if(v<.999&&!L){const jw=l<FA[j]?at(FA[j]):at(FB[j]),m=lp(0,dg*1.15,E(v));mk=`radial-gradient(circle at ${(jw[0]-G[j].ix).toFixed(1)}px ${(jw[1]-G[j].iy).toFixed(1)}px,#000 ${m.toFixed(1)}px,transparent ${(m+dg*.3).toFixed(1)}px)`}
@@ -897,10 +916,11 @@ const render=p=>{const W=innerWidth,H=st.querySelector('.z-stg').clientHeight;
 };
 let tgt=0,cur=-1,raf=0,lh=-1;const stg=st.querySelector('.z-stg');
 const hdr=()=>{const h=document.querySelector('.top');const v=h?Math.max(0,Math.round(h.getBoundingClientRect().bottom-stg.getBoundingClientRect().top)):0;if(v!==lh){lh=v;st.style.setProperty('--hh',v+'px')}};
-const measure=()=>{hdr();const r=st.getBoundingClientRect(),H=st.offsetHeight-innerHeight;tgt=H>0?cl(-r.top/H):0;kick()};
+let TOPH=0;const SEN=document.createElement('div');st.before(SEN);const measure=()=>{const h=document.querySelector('.top');TOPH=h?Math.round(h.getBoundingClientRect().height):0;st.style.top=TOPH+'px';
+ const D=innerHeight*2.4,y0=SEN.offsetTop,y=scrollY-(y0-TOPH);tgt=cl(y/D);const out=Math.max(0,Math.min(stg.offsetHeight+TOPH,y-D));st.style.transform=out?`translate3d(0,${-out}px,0)`:'';kick()};
 const loop=()=>{raf=0;if(st.hidden)return;cur=L||cur<0?tgt:cur+(tgt-cur)*.1;if(Math.abs(tgt-cur)<.0001)cur=tgt;const r=st.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)render(cur);if(cur!==tgt)kick()};
 const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
-let lw=0;const relayout=()=>{const w=innerWidth+'x'+stg.clientHeight;if(w!==lw){lw=w;layout();cur=-1}};
+let lw=0;const relayout=()=>{const w=innerWidth+'x'+innerHeight;if(w!==lw){lw=w;layout();cur=-1}};
 addEventListener('scroll',measure,{passive:true});addEventListener('resize',()=>{relayout();measure()});
 const toApp=()=>{const a=document.getElementById('app');a&&a.scrollIntoView({behavior:RM?'auto':'smooth'})};
 $('zskip').onclick=toApp;$('zgo').onclick=toApp;$('zcall').onclick=()=>{try{window.__mz.go('call')}catch{}};
